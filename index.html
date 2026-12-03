@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>角角極速賽車 3D 擬真視角版：三上角與三角形大挑戰</title>
+<title>角角極速賽車 3D 雙分割螢幕 PK 版：三上角與三角形大挑戰</title>
 <style>
   :root {
     --red: #ef4444;
@@ -49,7 +49,7 @@
   .eye-pill.warn { background: #78350f; border-color: #f59e0b; color: #fde68a; }
 
   .wrap {
-    max-width: 1240px; width: 100%; margin: 0 auto;
+    max-width: 1280px; width: 100%; margin: 0 auto;
     padding: 8px 12px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1;
   }
 
@@ -63,33 +63,121 @@
     border-radius: 7px; padding: 4px 8px; font-weight: 800; font-family: inherit; font-size: 0.84rem;
   }
 
-  /* 3D Perspective Racing Viewport */
-  .canvas-box {
+  /* Overall Race Progress Bar (Clear Lead Indicator) */
+  .race-standings {
+    background: #1e293b; border: 2px solid #475569; border-radius: 12px;
+    padding: 6px 12px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .standing-row { display: flex; align-items: center; gap: 8px; font-size: 0.84rem; font-weight: 900; }
+  .bar-bg { flex: 1; height: 14px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid #334155; position: relative; }
+  .bar-fill-red { height: 100%; background: linear-gradient(90deg, #ef4444, #f97316); width: 0%; transition: width 0.25s; }
+  .bar-fill-blue { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); width: 0%; transition: width 0.25s; }
+
+  /* Single Player View */
+  .single-viewport {
     position: relative; border-radius: 16px; overflow: hidden;
-    border: 3px solid #475569; box-shadow: 0 12px 28px rgba(0,0,0,0.55);
+    border: 3px solid #475569; box-shadow: 0 10px 24px rgba(0,0,0,0.5);
     background: #0f172a;
   }
-  canvas#raceCanvas { width: 100%; height: 280px; display: block; }
+  canvas#singleCanvas { width: 100%; height: 260px; display: block; }
 
-  /* Question Panel */
+  /* Split-Screen 2-Player Arena */
+  .split-arena {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .player-pane {
+    background: #1e293b;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 3px solid #475569;
+    box-shadow: 0 10px 24px rgba(0,0,0,0.45);
+  }
+  .player-pane.red-pane { border-color: #ef4444; }
+  .player-pane.blue-pane { border-color: #3b82f6; }
+
+  .pane-header {
+    padding: 6px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 900;
+    font-size: 0.95rem;
+  }
+  .red-pane .pane-header { background: linear-gradient(90deg, #991b1b, #dc2626); color: #fff; }
+  .blue-pane .pane-header { background: linear-gradient(90deg, #1e40af, #2563eb); color: #fff; }
+
+  .pane-canvas { width: 100%; height: 195px; display: block; background: #0f172a; }
+
+  .pane-q-box {
+    background: #ffffff;
+    color: #0f172a;
+    padding: 8px 10px;
+    min-height: 185px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+  .pane-q-title { font-size: 1.02rem; font-weight: 900; text-align: center; line-height: 1.35; }
+  .pane-q-stage {
+    width: 100%; min-height: 135px;
+    background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; padding: 4px;
+  }
+  .pane-drive-card {
+    width: 100%; padding: 12px; border-radius: 10px;
+    background: linear-gradient(90deg, #eff6ff, #fef9c3); border: 2px solid #3b82f6;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-weight: 900; font-size: 0.96rem; color: #1e3a8a;
+  }
+  .pane-sec {
+    background: #2563eb; color: #fff; padding: 5px 10px; border-radius: 8px;
+    font-size: 1.15rem; min-width: 68px; text-align: center;
+  }
+  .pane-fb {
+    width: 100%; padding: 5px 8px; border-radius: 8px; font-size: 0.84rem;
+    font-weight: 800; text-align: center; background: #f1f5f9; color: #475569;
+  }
+  .pane-fb.good { background: #dcfce7; color: #166534; }
+  .pane-fb.bad { background: #fee2e2; color: #991b1b; }
+
+  .pane-btns {
+    padding: 8px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    background: #0f172a;
+  }
+  .pk-btn {
+    border: none; border-radius: 11px; padding: 13px 4px; color: #fff;
+    font-weight: 900; font-size: 1.02rem; cursor: pointer;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.4);
+  }
+  .pk-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.4); }
+  .pk-btn:disabled { opacity: 0.34; cursor: not-allowed; transform: none; }
+
+  /* Single Question Panel */
   .q-panel {
     background: #ffffff; color: #0f172a; border-radius: 16px;
     padding: 10px 14px; border: 3px solid #cbd5e1;
     display: flex; flex-direction: column; align-items: center; gap: 6px;
-    min-height: 235px; position: relative;
+    min-height: 225px;
   }
   .q-top-row {
     width: 100%; display: flex; justify-content: space-between; align-items: center;
     font-weight: 900; font-size: 0.88rem; color: #334155; flex-wrap: wrap; gap: 6px;
   }
   .q-title { font-size: 1.15rem; font-weight: 900; text-align: center; color: #0f172a; }
-
   .q-stage {
-    width: 100%; max-width: 780px; min-height: 165px;
+    width: 100%; max-width: 780px; min-height: 155px;
     background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 12px;
     display: flex; align-items: center; justify-content: center; padding: 6px;
   }
-
   .driving-banner {
     width: 100%; max-width: 780px; padding: 12px 16px; border-radius: 12px;
     background: linear-gradient(90deg, #eff6ff, #fef9c3); border: 2px solid #3b82f6;
@@ -100,7 +188,6 @@
     background: #2563eb; color: #fff; padding: 6px 14px; border-radius: 10px;
     font-size: 1.25rem; min-width: 82px; text-align: center;
   }
-
   .fb-bar {
     width: 100%; padding: 6px 12px; border-radius: 10px; font-weight: 800;
     font-size: 0.92rem; text-align: center; background: #f1f5f9; color: #475569;
@@ -108,7 +195,6 @@
   .fb-good { background: #dcfce7; color: #166534; border: 2px solid #22c55e; }
   .fb-bad { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; }
 
-  /* Answer Controls */
   .single-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .ans-btn {
     border: none; border-radius: 15px; padding: 14px 8px; color: #fff;
@@ -122,23 +208,6 @@
   .b-acute { background: linear-gradient(180deg, #f59e0b, #b45309); }
   .b-obtuse { background: linear-gradient(180deg, #8b5cf6, #5b21b6); }
   .b-sub { font-size: 0.76rem; font-weight: 700; opacity: 0.92; }
-
-  .pk-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  .pk-box {
-    background: #1e293b; border-radius: 15px; padding: 9px; border: 3px solid #475569;
-    display: flex; flex-direction: column; gap: 7px;
-  }
-  .pk-box.red { border-color: #ef4444; background: #2a1215; }
-  .pk-box.blue { border-color: #3b82f6; background: #101e36; }
-  .pk-head { display: flex; justify-content: space-between; align-items: center; font-weight: 900; font-size: 0.95rem; }
-  .pk-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
-  .pk-btn {
-    border: none; border-radius: 11px; padding: 13px 4px; color: #fff;
-    font-weight: 900; font-size: 1.05rem; cursor: pointer;
-    box-shadow: 0 4px 0 rgba(0,0,0,0.35);
-  }
-  .pk-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.35); }
-  .pk-btn:disabled { opacity: 0.34; cursor: not-allowed; transform: none; }
 
   /* Virtual Set Square */
   .set-square {
@@ -167,10 +236,9 @@
     padding: 11px 22px; border-radius: 12px; font-size: 1.05rem; font-weight: 900; cursor: pointer; margin-top: 6px;
   }
 
-  @media (max-width: 768px) {
-    .pk-grid { grid-template-columns: 1fr; }
-    .ans-btn { font-size: 1.04rem; padding: 12px 5px; }
-    canvas#raceCanvas { height: 235px; }
+  @media (max-width: 820px) {
+    .split-arena { grid-template-columns: 1fr; }
+    .pane-canvas { height: 165px; }
   }
 </style>
 </head>
@@ -179,11 +247,11 @@
 <header class="top-bar">
   <div class="brand">
     <span>🏎️ 角角極速賽車 3D</span>
-    <span class="brand-tag">追尾視角・5秒衝刺・10題完賽</span>
+    <span class="brand-tag">雙分割獨立畫面 PK 版</span>
   </div>
   <div class="top-actions">
-    <button id="modeSingleBtn" class="btn-top active" onclick="setMode('single')">👤 個人賽</button>
-    <button id="modePkBtn" class="btn-top" onclick="setMode('pk')">⚔️ 雙隊 PK</button>
+    <button id="modeSingleBtn" class="btn-top" onclick="setMode('single')">👤 個人賽</button>
+    <button id="modePkBtn" class="btn-top pk-active" onclick="setMode('pk')">⚔️ 雙分割 PK</button>
     <button id="sqBtn" class="btn-top" onclick="toggleSQ()">📐 直角板</button>
     <button class="btn-top" onclick="showStats()">📊 戰績</button>
     <button class="btn-top" onclick="exportSave()">💾 匯出</button>
@@ -204,8 +272,8 @@
       </select>
     </div>
 
-    <div id="pkOrderWrap" style="display:none; align-items:center; gap:6px;">
-      <span>雙隊題目順序：</span>
+    <div id="pkOrderWrap" style="display:flex; align-items:center; gap:6px;">
+      <span>題目順序：</span>
       <select id="orderModeSelect" class="select-dark" onchange="resetRace()">
         <option value="same">相同題目順序（公平同步）</option>
         <option value="different">不同題目順序（各自獨立出題）</option>
@@ -215,75 +283,90 @@
     <button class="btn-top" style="padding:4px 10px;" onclick="resetRace()">🔄 重新發車</button>
   </section>
 
-  <!-- 3D Perspective Chase-Cam Canvas -->
-  <section class="canvas-box">
-    <canvas id="raceCanvas" width="1160" height="280"></canvas>
+  <!-- Live Lead Progress Bar (Instant comparison of who is faster) -->
+  <section id="standingsBox" class="race-standings">
+    <div class="standing-row">
+      <span style="color:#fca5a5; min-width:86px;">🔴 紅隊進度</span>
+      <div class="bar-bg"><div id="barRed" class="bar-fill-red"></div></div>
+      <span id="txtRedProg" style="min-width:68px; text-align:right;">0 / 10 題</span>
+    </div>
+    <div class="standing-row">
+      <span style="color:#93c5fd; min-width:86px;">🔵 藍隊進度</span>
+      <div class="bar-bg"><div id="barBlue" class="bar-fill-blue"></div></div>
+      <span id="txtBlueProg" style="min-width:68px; text-align:right;">0 / 10 題</span>
+    </div>
   </section>
 
-  <!-- Question & Driving Panel -->
-  <section class="q-panel">
-    <div class="q-top-row">
-      <span id="statusPhase">🚗 賽車全速奔馳中...</span>
-      <span id="trackFeatureDesc" style="color:#2563eb;">賽道特色：平穩草原直道＋直角引導</span>
-    </div>
-
-    <div id="qPrompt" class="q-title">準備發車，5 秒後遇見第 1 題！</div>
-
-    <div id="qStage" class="q-stage">
-      <div id="drivingBanner" class="driving-banner">
-        <div>
-          <div>🏎️ 引擎全開！在賽道上奔馳前進中～</div>
-          <div style="font-size:0.85rem; color:#475569; margin-top:3px;">倒數結束即進入第 1 題，答對可再次渦輪加速 5 秒！</div>
-        </div>
-        <div id="driveSecBadge" class="sec-big">5.0s</div>
+  <!-- TWO INDEPENDENT SPLIT SCREENS FOR 2-PLAYER PK -->
+  <section id="pkSplitArena" class="split-arena">
+    <!-- RED TEAM SCREEN -->
+    <div class="player-pane red-pane" id="paneRed">
+      <div class="pane-header">
+        <span>🔴 紅隊專屬視角</span>
+        <span id="badgeRed">第 1 / 10 題</span>
+      </div>
+      <canvas id="canvasRed" class="pane-canvas" width="580" height="195"></canvas>
+      <div class="pane-q-box">
+        <div id="promptRed" class="pane-q-title">紅隊準備衝刺！</div>
+        <div id="stageRed" class="pane-q-stage"></div>
+        <div id="fbRed" class="pane-fb">💡 開 5 秒遇到 1 題，答對立刻繼續加速！</div>
+      </div>
+      <div class="pane-btns">
+        <button class="pk-btn b-right" onclick="answerPK('red','right')">📐 直角類</button>
+        <button class="pk-btn b-acute" onclick="answerPK('red','acute')">⚡ 銳角類</button>
+        <button class="pk-btn b-obtuse" onclick="answerPK('red','obtuse')">🌙 鈍角類</button>
       </div>
     </div>
 
-    <div id="fbBar" class="fb-bar">💡 每開 5 秒遇到 1 題，全賽道共 10 題，先衝過終點線就獲勝！</div>
+    <!-- BLUE TEAM SCREEN -->
+    <div class="player-pane blue-pane" id="paneBlue">
+      <div class="pane-header">
+        <span>🔵 藍隊專屬視角</span>
+        <span id="badgeBlue">第 1 / 10 題</span>
+      </div>
+      <canvas id="canvasBlue" class="pane-canvas" width="580" height="195"></canvas>
+      <div class="pane-q-box">
+        <div id="promptBlue" class="pane-q-title">藍隊準備衝刺！</div>
+        <div id="stageBlue" class="pane-q-stage"></div>
+        <div id="fbBlue" class="pane-fb">💡 開 5 秒遇到 1 題，答對立刻繼續加速！</div>
+      </div>
+      <div class="pane-btns">
+        <button class="pk-btn b-right" onclick="answerPK('blue','right')">📐 直角類</button>
+        <button class="pk-btn b-acute" onclick="answerPK('blue','acute')">⚡ 銳角類</button>
+        <button class="pk-btn b-obtuse" onclick="answerPK('blue','obtuse')">🌙 鈍角類</button>
+      </div>
+    </div>
   </section>
 
-  <!-- Single Controls -->
-  <div id="singleControls" class="single-btns">
-    <button class="ans-btn b-right" onclick="answerSingle('right')">
-      <span>📐 直角 / 直角三角形</span>
-      <span class="b-sub">90° 方正直角</span>
-    </button>
-    <button class="ans-btn b-acute" onclick="answerSingle('acute')">
-      <span>⚡ 銳角 / 銳角三角形</span>
-      <span class="b-sub">比直角小</span>
-    </button>
-    <button class="ans-btn b-obtuse" onclick="answerSingle('obtuse')">
-      <span>🌙 鈍角 / 鈍角三角形</span>
-      <span class="b-sub">比直角大</span>
-    </button>
-  </div>
-
-  <!-- PK Controls -->
-  <div id="pkControls" class="pk-grid" style="display:none;">
-    <div id="pkRedBox" class="pk-box red">
-      <div class="pk-head">
-        <span style="color:#fca5a5;">🔴 紅隊賽車手</span>
-        <span id="pkRedState">奔馳中</span>
-      </div>
-      <div class="pk-row">
-        <button class="pk-btn b-right" onclick="answerPK('red','right')">直角類</button>
-        <button class="pk-btn b-acute" onclick="answerPK('red','acute')">銳角類</button>
-        <button class="pk-btn b-obtuse" onclick="answerPK('red','obtuse')">鈍角類</button>
-      </div>
+  <!-- SINGLE PLAYER VIEW (Hidden when in PK mode) -->
+  <section id="singleArena" style="display:none; flex-direction:column; gap:8px;">
+    <div class="single-viewport">
+      <canvas id="singleCanvas" width="1160" height="260"></canvas>
     </div>
-
-    <div id="pkBlueBox" class="pk-box blue">
-      <div class="pk-head">
-        <span style="color:#93c5fd;">🔵 藍隊賽車手</span>
-        <span id="pkBlueState">奔馳中</span>
+    <div class="q-panel">
+      <div class="q-top-row">
+        <span id="statusPhase">🚗 賽車全速奔馳中...</span>
+        <span id="trackFeatureDesc" style="color:#2563eb;">賽道特色：平穩草原直道＋直角引導</span>
       </div>
-      <div class="pk-row">
-        <button class="pk-btn b-right" onclick="answerPK('blue','right')">直角類</button>
-        <button class="pk-btn b-acute" onclick="answerPK('blue','acute')">銳角類</button>
-        <button class="pk-btn b-obtuse" onclick="answerPK('blue','obtuse')">鈍角類</button>
-      </div>
+      <div id="qPrompt" class="q-title">準備發車，5 秒後遇見第 1 題！</div>
+      <div id="qStage" class="q-stage"></div>
+      <div id="fbBar" class="fb-bar">💡 每開 5 秒遇到 1 題，全賽道共 10 題，先衝過終點線就獲勝！</div>
     </div>
-  </div>
+    <div id="singleControls" class="single-btns">
+      <button class="ans-btn b-right" onclick="answerSingle('right')">
+        <span>📐 直角 / 直角三角形</span>
+        <span class="b-sub">90° 方正直角</span>
+      </button>
+      <button class="ans-btn b-acute" onclick="answerSingle('acute')">
+        <span>⚡ 銳角 / 銳角三角形</span>
+        <span class="b-sub">比直角小</span>
+      </button>
+      <button class="ans-btn b-obtuse" onclick="answerSingle('obtuse')">
+        <span>🌙 鈍角 / 鈍角三角形</span>
+        <span class="b-sub">比直角大</span>
+      </button>
+    </div>
+  </section>
 </main>
 
 <!-- Virtual Set Square -->
@@ -343,7 +426,7 @@
 <script>
   const TOTAL_Q = 10;
   const DRIVE_SEC = 5.0;
-  const SAVE_KEY = 'angle_kart_3d_v1';
+  const SAVE_KEY = 'angle_kart_split3d_v1';
 
   const TRACK_SPECS = {
     basic: {
@@ -355,7 +438,7 @@
       rumbleA: '#ef4444', rumbleB: '#ffffff',
       cliffCol: '#65a30d', cliffShade: '#3f6212',
       sceneryType: 'grass',
-      curveAmp: 45, speedBase: 16, showRightHint: true, maxRot: 15, allowText: false
+      curveAmp: 38, speedBase: 16, showRightHint: true, maxRot: 15, allowText: false
     },
     advanced: {
       name: '🏜️ 狂野沙漠岩壁',
@@ -366,7 +449,7 @@
       rumbleA: '#f59e0b', rumbleB: '#fef3c7',
       cliffCol: '#c2410c', cliffShade: '#7c2d12',
       sceneryType: 'desert',
-      curveAmp: 110, speedBase: 21, showRightHint: false, maxRot: 360, allowText: false
+      curveAmp: 95, speedBase: 21, showRightHint: false, maxRot: 360, allowText: false
     },
     challenge: {
       name: '🌴 熱帶雨林秘境',
@@ -377,7 +460,7 @@
       rumbleA: '#eab308', rumbleB: '#1e293b',
       cliffCol: '#166534', cliffShade: '#052e16',
       sceneryType: 'jungle',
-      curveAmp: 165, speedBase: 26, showRightHint: false, maxRot: 360, allowText: true
+      curveAmp: 140, speedBase: 26, showRightHint: false, maxRot: 360, allowText: true
     }
   };
 
@@ -392,7 +475,7 @@
   function exportSave() {
     const b = new Blob([JSON.stringify(save, null, 2)], { type: 'application/json' });
     const u = URL.createObjectURL(b);
-    const a = document.createElement('a'); a.href = u; a.download = '角角極速賽車3D存檔.json'; a.click(); URL.revokeObjectURL(u);
+    const a = document.createElement('a'); a.href = u; a.download = '角角極速賽車雙分割存檔.json'; a.click(); URL.revokeObjectURL(u);
   }
   function importSave(ev) {
     const f = ev.target.files[0]; if (!f) return;
@@ -406,20 +489,22 @@
     r.readAsText(f); ev.target.value = '';
   }
 
-  let mode = 'single';
+  // Default to PK Split-Screen Mode
+  let mode = 'pk';
   let trackKey = 'basic';
-  let qIndex = 0;
-  let phase = 'driving';
-  let driveTimer = DRIVE_SEC;
-  let currentQ = null;
-  let boostFlash = 0;
 
-  let pk = {
-    red: { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0 },
-    blue: { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0 }
+  // Single player state
+  let singleState = {
+    qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0, scroll: 0
   };
 
-  let roadScroll = 0;
+  // Two completely independent player states for Split-Screen PK
+  let sharedDeck = [];
+  let pk = {
+    red: { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0, scroll: 0, penalty: 0 },
+    blue: { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0, scroll: 0, penalty: 0 }
+  };
+
   let animTime = 0;
   let finished = false;
   let raceClock = 0;
@@ -429,20 +514,20 @@
   function norm(v) { const l = Math.hypot(v.x, v.y) || 1; return { x: v.x / l, y: v.y / l }; }
 
   function angleSvg(cx, cy, deg, rot, lbl) {
-    const len = 52, r1 = rot * Math.PI / 180, r2 = (rot + deg) * Math.PI / 180;
+    const len = 46, r1 = rot * Math.PI / 180, r2 = (rot + deg) * Math.PI / 180;
     const x1 = cx + Math.cos(r1) * len, y1 = cy + Math.sin(r1) * len;
     const x2 = cx + Math.cos(r2) * len, y2 = cy + Math.sin(r2) * len;
-    const ar = 16, ax1 = cx + Math.cos(r1) * ar, ay1 = cy + Math.sin(r1) * ar;
+    const ar = 15, ax1 = cx + Math.cos(r1) * ar, ay1 = cy + Math.sin(r1) * ar;
     const ax2 = cx + Math.cos(r2) * ar, ay2 = cy + Math.sin(r2) * ar;
     const mr = (rot + deg / 2) * Math.PI / 180;
-    const lx = cx + Math.cos(mr) * 27, ly = cy + Math.sin(mr) * 27;
+    const lx = cx + Math.cos(mr) * 25, ly = cy + Math.sin(mr) * 25;
     return `
       <g>
-        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
-        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round"/>
-        <path d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${ar} ${ar} 0 0 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="2.4"/>
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="#0f172a"/>
-        ${lbl ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#1d4ed8">${lbl}</text>` : ''}
+        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+        <path d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${ar} ${ar} 0 0 1 ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="2.2"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.2" fill="#0f172a"/>
+        ${lbl ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="900" fill="#1d4ed8">${lbl}</text>` : ''}
       </g>`;
   }
 
@@ -459,8 +544,8 @@
       return {
         type: c,
         prompt: `看圖認角：${lbl} 是哪一種角？`,
-        html: `<svg width="360" height="155" viewBox="0 0 360 155">${angleSvg(160, 95, deg, rand(0, 359), lbl)}</svg>`,
-        exp: `${lbl}（約 ${deg}°）是${angleName(c)}！`
+        html: `<svg width="280" height="125" viewBox="0 0 280 125">${angleSvg(130, 76, deg, rand(0, 359), lbl)}</svg>`,
+        exp: `${lbl} 是${angleName(c)}！`
       };
     }
 
@@ -472,14 +557,14 @@
       const big = pair[0].deg > pair[1].deg ? pair[0] : pair[1];
       return {
         type: big.cat,
-        prompt: `比大小：甲角和乙角哪個比較大？（答案是「${big.tag}角」）它的類別是？`,
-        html: `<svg width="500" height="155" viewBox="0 0 500 155">
-          <text x="120" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#1d4ed8">甲角</text>
-          ${angleSvg(105, 102, pair[0].deg, rand(-15, 15), '')}
-          <text x="370" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#1d4ed8">乙角</text>
-          ${angleSvg(355, 102, pair[1].deg, rand(-15, 15), '')}
+        prompt: `哪個角比較大？（答案「${big.tag}角」）屬於哪一類？`,
+        html: `<svg width="340" height="125" viewBox="0 0 340 125">
+          <text x="85" y="18" text-anchor="middle" font-size="14" font-weight="900" fill="#1d4ed8">甲角</text>
+          ${angleSvg(72, 82, pair[0].deg, rand(-12, 12), '')}
+          <text x="255" y="18" text-anchor="middle" font-size="14" font-weight="900" fill="#1d4ed8">乙角</text>
+          ${angleSvg(242, 82, pair[1].deg, rand(-12, 12), '')}
         </svg>`,
-        exp: `「${big.tag}角」較大，屬於${angleName(big.cat)}！`
+        exp: `「${big.tag}角」較大，為${angleName(big.cat)}！`
       };
     }
 
@@ -493,28 +578,28 @@
       const desc = [...arr].sort((x, y) => y.deg - x.deg);
       let g = '';
       arr.forEach((it, i) => {
-        const gx = 75 + i * 135;
-        g += `<text x="${gx}" y="20" text-anchor="middle" font-size="15" font-weight="900">${it.n}角</text>` + angleSvg(gx - 12, 102, it.deg, rand(-10, 10), '');
+        const gx = 52 + i * 94;
+        g += `<text x="${gx}" y="16" text-anchor="middle" font-size="13" font-weight="900">${it.n}角</text>` + angleSvg(gx - 10, 82, it.deg, rand(-10, 10), '');
       });
       return {
         type: desc[0].cat,
-        prompt: `從大到小排序：${desc.map(x => x.n + '角').join('＞')}。最大角屬於哪一類？`,
-        html: `<svg width="580" height="155" viewBox="0 0 580 155">${g}</svg>`,
-        exp: `最大是 ${desc[0].n}角，為${angleName(desc[0].cat)}！`
+        prompt: `順序 ${desc.map(x => x.n).join('＞')}，最大角屬於？`,
+        html: `<svg width="400" height="125" viewBox="0 0 400 125">${g}</svg>`,
+        exp: `最大是${desc[0].n}角，為${angleName(desc[0].cat)}！`
       };
     }
 
     if (kind === 'poly') {
       const items = [
-        { cat: 'right', txt: '房子五邊形有 2 個直角', svg: `<polygon points="180,20 250,70 250,145 110,145 110,70" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/><polyline points="110,129 126,129 126,145" fill="none" stroke="#ef4444" stroke-width="2.5"/><polyline points="234,145 234,129 250,129" fill="none" stroke="#ef4444" stroke-width="2.5"/>` },
-        { cat: 'acute', txt: '尖角三角形造型，3 個角都比直角小', svg: `<polygon points="180,20 225,145 135,145" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>` },
-        { cat: 'obtuse', txt: '梯形沒有直角，有大於 90° 的鈍角', svg: `<polygon points="120,36 240,36 270,145 90,145" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>` }
+        { cat: 'right', txt: '房子五邊形有 2 個直角', svg: `<polygon points="140,14 200,54 200,115 80,115 80,54" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/><polyline points="80,101 94,101 94,115" fill="none" stroke="#ef4444" stroke-width="2.5"/><polyline points="186,115 186,101 200,101" fill="none" stroke="#ef4444" stroke-width="2.5"/>` },
+        { cat: 'acute', txt: '尖角造型 3 個角都比直角小', svg: `<polygon points="140,14 180,115 100,115" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>` },
+        { cat: 'obtuse', txt: '梯形無直角，有大於 90° 的鈍角', svg: `<polygon points="90,26 190,26 215,115 65,115" fill="#e2e8f0" stroke="#0f172a" stroke-width="3"/>` }
       ];
       const pick = items[rand(0, items.length - 1)];
       return {
         type: pick.cat,
-        prompt: `看圖判斷角特徵：${pick.txt}，屬於哪一類？`,
-        html: `<svg width="360" height="155" viewBox="0 0 360 155">${pick.svg}</svg>`,
+        prompt: `${pick.txt}，屬於哪一類？`,
+        html: `<svg width="280" height="125" viewBox="0 0 280 125">${pick.svg}</svg>`,
         exp: `${pick.txt}，對應${angleName(pick.cat)}！`
       };
     }
@@ -523,17 +608,17 @@
     const c = types[rand(0, 2)];
     let pts = [], rIdx = -1, exp = '';
     if (c === 'right') {
-      pts = [{ x: 0, y: 0 }, { x: 115, y: 0 }, { x: 0, y: -95 }];
+      pts = [{ x: 0, y: 0 }, { x: 105, y: 0 }, { x: 0, y: -85 }];
       rIdx = 0; exp = '有 1 個 90° 直角，是「直角三角形」！';
     } else if (c === 'acute') {
-      const a1 = rand(52, 72) * Math.PI / 180, a2 = rand(52, 72) * Math.PI / 180, base = 130;
+      const a1 = rand(52, 72) * Math.PI / 180, a2 = rand(52, 72) * Math.PI / 180, base = 115;
       const a3 = Math.PI - a1 - a2, sb = base * Math.sin(a2) / Math.sin(a3);
       pts = [{ x: 0, y: 0 }, { x: base, y: 0 }, { x: sb * Math.cos(a1), y: -sb * Math.sin(a1) }];
       exp = '3 個角都比直角小，是「銳角三角形」！';
     } else {
       const deg = rand(115, 142), rad = deg * Math.PI / 180;
-      pts = [{ x: 0, y: 0 }, { x: 105, y: 0 }, { x: 105 * Math.cos(rad), y: -105 * Math.sin(rad) }];
-      exp = `有 1 個角比直角大（約 ${deg}°），是「鈍角三角形」！`;
+      pts = [{ x: 0, y: 0 }, { x: 95, y: 0 }, { x: 95 * Math.cos(rad), y: -95 * Math.sin(rad) }];
+      exp = `有 1 個角比直角大，是「鈍角三角形」！`;
     }
 
     const rot = spec.maxRot === 15 ? rand(-15, 15) * Math.PI / 180 : rand(0, 359) * Math.PI / 180;
@@ -541,106 +626,71 @@
     const rotPts = pts.map(p => ({ x: (p.x - cx) * Math.cos(rot) - (p.y - cy) * Math.sin(rot), y: (p.x - cx) * Math.sin(rot) + (p.y - cy) * Math.cos(rot) }));
     const minX = Math.min(...rotPts.map(p => p.x)), maxX = Math.max(...rotPts.map(p => p.x));
     const minY = Math.min(...rotPts.map(p => p.y)), maxY = Math.max(...rotPts.map(p => p.y));
-    const sc = Math.min(220 / (maxX - minX || 1), 115 / (maxY - minY || 1));
-    const fp = rotPts.map(p => ({ x: 180 + (p.x - (minX + maxX) / 2) * sc, y: 80 + (p.y - (minY + maxY) / 2) * sc }));
+    const sc = Math.min(180 / (maxX - minX || 1), 94 / (maxY - minY || 1));
+    const fp = rotPts.map(p => ({ x: 140 + (p.x - (minX + maxX) / 2) * sc, y: 63 + (p.y - (minY + maxY) / 2) * sc }));
 
     let rMark = '';
     if (spec.showRightHint && rIdx === 0) {
       const v1 = norm({ x: fp[2].x - fp[0].x, y: fp[2].y - fp[0].y });
       const v2 = norm({ x: fp[1].x - fp[0].x, y: fp[1].y - fp[0].y });
-      const a = { x: fp[0].x + v1.x * 14, y: fp[0].y + v1.y * 14 };
-      const cc = { x: fp[0].x + v2.x * 14, y: fp[0].y + v2.y * 14 };
-      const b = { x: a.x + v2.x * 14, y: a.y + v2.y * 14 };
-      rMark = `<polyline points="${a.x.toFixed(1)},${a.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)} ${cc.x.toFixed(1)},${cc.y.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="2.8"/>`;
+      const a = { x: fp[0].x + v1.x * 12, y: fp[0].y + v1.y * 12 };
+      const cc = { x: fp[0].x + v2.x * 12, y: fp[0].y + v2.y * 12 };
+      const b = { x: a.x + v2.x * 12, y: a.y + v2.y * 12 };
+      rMark = `<polyline points="${a.x.toFixed(1)},${a.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)} ${cc.x.toFixed(1)},${cc.y.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="2.5"/>`;
     }
 
     const polyStr = fp.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
     return {
       type: c,
-      prompt: '賽道遇見三角形！它是哪一種三角形？',
-      html: `<svg width="360" height="155" viewBox="0 0 360 155"><polygon points="${polyStr}" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3.8" stroke-linejoin="round"/>${rMark}</svg>`,
+      prompt: '這是哪一種三角形？',
+      html: `<svg width="280" height="125" viewBox="0 0 280 125"><polygon points="${polyStr}" fill="#dbeafe" stroke="#1d4ed8" stroke-width="3.5" stroke-linejoin="round"/>${rMark}</svg>`,
       exp
     };
   }
 
-  // --- Single Flow ---
-  function enterSingleQuestion() {
-    phase = 'question';
-    currentQ = createQuestionForTrack(TRACK_SPECS[trackKey]);
-    document.getElementById('statusPhase').textContent = '🛑 遇到路障關卡！請作答後繼續衝刺 5 秒';
-    document.getElementById('qPrompt').textContent = currentQ.prompt;
-    document.getElementById('qStage').innerHTML = currentQ.html;
-    setSingleEnabled(true);
+  function getQuestionForTeam(team, idx) {
+    const spec = TRACK_SPECS[trackKey];
+    if (document.getElementById('orderModeSelect').value === 'same') {
+      if (!sharedDeck[idx]) sharedDeck[idx] = createQuestionForTrack(spec);
+      return sharedDeck[idx];
+    }
+    return createQuestionForTrack(spec);
   }
 
-  function enterSingleDriving(msg) {
-    phase = 'driving';
-    driveTimer = DRIVE_SEC;
-    setSingleEnabled(false);
-    document.getElementById('statusPhase').textContent = '🚗 賽車全速奔馳中（每 5 秒遇 1 題）';
-    document.getElementById('qPrompt').textContent = msg || `正在開往第 ${qIndex + 1} 題...`;
-    document.getElementById('qStage').innerHTML = `
-      <div class="driving-banner">
+  // --- Independent Split-Screen PK Logic ---
+  function enterPKDriving(team, fbMsg, fbType) {
+    const st = pk[team];
+    st.phase = 'driving';
+    st.driveTimer = DRIVE_SEC;
+    setPKBtns(team, false);
+
+    const cap = team === 'red' ? 'Red' : 'Blue';
+    const label = team === 'red' ? '🔴 紅隊' : '🔵 藍隊';
+    document.getElementById(`prompt${cap}`).textContent = `${label}全速奔馳中，前往第 ${st.qIdx + 1} 題！`;
+    document.getElementById(`stage${cap}`).innerHTML = `
+      <div class="pane-drive-card">
         <div>
-          <div>🏎️ 渦輪引擎啟動！全速奔向下一關！</div>
-          <div style="font-size:0.84rem; color:#475569; margin-top:3px;">已完成 ${qIndex} / ${TOTAL_Q} 題</div>
+          <div>🏎️ 引擎加速前進中！</div>
+          <div style="font-size:0.8rem; color:#475569; margin-top:2px;">已完成 ${st.qIdx} / ${TOTAL_Q} 題</div>
         </div>
-        <div id="driveSecBadge" class="sec-big">${driveTimer.toFixed(1)}s</div>
+        <div id="sec${cap}" class="pane-sec">${st.driveTimer.toFixed(1)}s</div>
       </div>`;
-  }
 
-  function answerSingle(ans) {
-    if (phase !== 'question' || finished) return;
-    setSingleEnabled(false);
-    save.counts[currentQ.type] = (save.counts[currentQ.type] || 0) + 1;
-    const fb = document.getElementById('fbBar');
-
-    if (ans === currentQ.type) {
-      qIndex++;
-      boostFlash = 1.4;
-      fb.className = 'fb-bar fb-good';
-      fb.textContent = `✅ 答對了！${currentQ.exp} 噴射渦輪加速 5 秒！`;
-    } else {
-      qIndex++;
-      fb.className = 'fb-bar fb-bad';
-      fb.textContent = `❌ 再加油！${currentQ.exp} 繼續開向下一題！`;
-    }
-    persist();
-    updateHud();
-
-    if (qIndex >= TOTAL_Q) {
-      finishRace('🎉 恭喜衝過終點線！', `你順利完成「${TRACK_SPECS[trackKey].name}」全部 ${TOTAL_Q} 題挑戰！`);
-    } else {
-      enterSingleDriving(fb.textContent);
+    if (fbMsg) {
+      const fbEl = document.getElementById(`fb${cap}`);
+      fbEl.className = `pane-fb ${fbType || ''}`;
+      fbEl.textContent = fbMsg;
     }
   }
 
-  function setSingleEnabled(en) {
-    document.querySelectorAll('#singleControls .ans-btn').forEach(b => b.disabled = !en);
-  }
-
-  // --- PK Flow ---
-  function startPKQuestion(team) {
+  function enterPKQuestion(team) {
     const st = pk[team];
     st.phase = 'question';
-    if (document.getElementById('orderModeSelect').value === 'same') {
-      st.q = pk.red.q || createQuestionForTrack(TRACK_SPECS[trackKey]);
-      if (team === 'red') pk.red.q = st.q;
-      else if (!pk.blue.q) pk.blue.q = pk.red.q;
-    } else {
-      st.q = createQuestionForTrack(TRACK_SPECS[trackKey]);
-    }
-    renderPKQuestionStage();
-    setPKEnabled(team, true);
-    document.getElementById(team === 'red' ? 'pkRedState' : 'pkBlueState').textContent = '🛑 作答中！';
-  }
-
-  function renderPKQuestionStage() {
-    const activeQ = (pk.red.phase === 'question' ? pk.red.q : null) || (pk.blue.phase === 'question' ? pk.blue.q : null);
-    if (!activeQ) return;
-    document.getElementById('statusPhase').textContent = '⚔️ 雙隊賽道極速對決中！';
-    document.getElementById('qPrompt').textContent = activeQ.prompt;
-    document.getElementById('qStage').innerHTML = activeQ.html;
+    st.q = getQuestionForTeam(team, st.qIdx);
+    const cap = team === 'red' ? 'Red' : 'Blue';
+    document.getElementById(`prompt${cap}`).textContent = `第 ${st.qIdx + 1} 題：${st.q.prompt}`;
+    document.getElementById(`stage${cap}`).innerHTML = st.q.html;
+    setPKBtns(team, true);
   }
 
   function answerPK(team, ans) {
@@ -648,57 +698,104 @@
     const st = pk[team];
     if (st.phase !== 'question' || !st.q) return;
 
+    setPKBtns(team, false);
     const qObj = st.q;
     save.counts[qObj.type] = (save.counts[qObj.type] || 0) + 1;
-    setPKEnabled(team, false);
+    persist();
 
-    const teamLabel = team === 'red' ? '🔴 紅隊' : '🔵 藍隊';
-    const fb = document.getElementById('fbBar');
-
+    const label = team === 'red' ? '🔴 紅隊' : '🔵 藍隊';
     if (ans === qObj.type) {
       st.qIdx++;
-      st.boost = 1.4;
-      fb.className = 'fb-bar fb-good';
-      fb.textContent = `✅ ${teamLabel}答對！${qObj.exp} 噴射加速 5 秒！`;
+      st.boost = 1.6;
+      updateStandings();
+      if (st.qIdx >= TOTAL_Q) {
+        finishRace(`🏆 ${label}率先衝過終點線！`, `${label}以超快速度完成全部 ${TOTAL_Q} 題，奪得冠軍！`);
+        return;
+      }
+      enterPKDriving(team, `✅ 答對！${qObj.exp} 噴射加速 5 秒！`, 'good');
     } else {
       st.qIdx++;
-      fb.className = 'fb-bar fb-bad';
-      fb.textContent = `❌ ${teamLabel}答錯！${qObj.exp} 繼續前進！`;
-    }
-    persist();
-    updateHud();
-
-    if (st.qIdx >= TOTAL_Q) {
-      finishRace(`🏆 ${teamLabel}率先衝過終點線！`, `率先完成 ${TOTAL_Q} 題賽道，拿下勝利！`);
-      return;
-    }
-
-    st.phase = 'driving';
-    st.driveTimer = DRIVE_SEC;
-    if (document.getElementById('orderModeSelect').value === 'same') {
-      pk.red.q = null; pk.blue.q = null;
-    }
-    document.getElementById(team === 'red' ? 'pkRedState' : 'pkBlueState').textContent = '🚗 奔馳 5s...';
-    if (pk.red.phase !== 'question' && pk.blue.phase !== 'question') {
-      showPKDrivingBanner();
+      st.penalty = 1.2;
+      updateStandings();
+      if (st.qIdx >= TOTAL_Q) {
+        finishRace(`🏆 ${label}衝過終點線！`, `${label}率先完成 ${TOTAL_Q} 題賽道！`);
+        return;
+      }
+      enterPKDriving(team, `❌ 答錯！${qObj.exp} 繼續向前追趕！`, 'bad');
     }
   }
 
-  function showPKDrivingBanner() {
-    document.getElementById('qPrompt').textContent = '雙隊賽車全速奔馳中，每開 5 秒遇見下一題！';
+  function setPKBtns(team, en) {
+    const pane = document.getElementById(team === 'red' ? 'paneRed' : 'paneBlue');
+    pane.querySelectorAll('.pk-btn').forEach(b => b.disabled = !en);
+  }
+
+  function updateStandings() {
+    const rPct = Math.min(100, (pk.red.qIdx / TOTAL_Q) * 100);
+    const bPct = Math.min(100, (pk.blue.qIdx / TOTAL_Q) * 100);
+    document.getElementById('barRed').style.width = `${rPct}%`;
+    document.getElementById('barBlue').style.width = `${bPct}%`;
+    document.getElementById('txtRedProg').textContent = `${pk.red.qIdx} / ${TOTAL_Q} 題`;
+    document.getElementById('txtBlueProg').textContent = `${pk.blue.qIdx} / ${TOTAL_Q} 題`;
+    document.getElementById('badgeRed').textContent = `第 ${Math.min(pk.red.qIdx + 1, TOTAL_Q)} / ${TOTAL_Q} 題`;
+    document.getElementById('badgeBlue').textContent = `第 ${Math.min(pk.blue.qIdx + 1, TOTAL_Q)} / ${TOTAL_Q} 題`;
+  }
+
+  // --- Single Player Logic ---
+  function enterSingleDriving(msg) {
+    singleState.phase = 'driving';
+    singleState.driveTimer = DRIVE_SEC;
+    setSingleBtns(false);
+    document.getElementById('statusPhase').textContent = `🚗 賽車全速奔馳中（第 ${singleState.qIdx + 1}/${TOTAL_Q} 題）`;
+    document.getElementById('qPrompt').textContent = msg || `正在開往第 ${singleState.qIdx + 1} 題...`;
     document.getElementById('qStage').innerHTML = `
       <div class="driving-banner">
-        <div>🔴 紅隊：第 ${pk.red.qIdx + 1}/${TOTAL_Q} 題（${pk.red.driveTimer.toFixed(1)}s）</div>
-        <div>🔵 藍隊：第 ${pk.blue.qIdx + 1}/${TOTAL_Q} 題（${pk.blue.driveTimer.toFixed(1)}s）</div>
+        <div>
+          <div>🏎️ 引擎全開！在賽道上奔馳前進中～</div>
+          <div style="font-size:0.84rem; color:#475569; margin-top:3px;">已完成 ${singleState.qIdx} / ${TOTAL_Q} 題</div>
+        </div>
+        <div id="driveSecBadge" class="sec-big">${singleState.driveTimer.toFixed(1)}s</div>
       </div>`;
   }
 
-  function setPKEnabled(team, en) {
-    const id = team === 'red' ? '#pkRedBox' : '#pkBlueBox';
-    document.querySelectorAll(`${id} .pk-btn`).forEach(b => b.disabled = !en);
+  function enterSingleQuestion() {
+    singleState.phase = 'question';
+    singleState.q = createQuestionForTrack(TRACK_SPECS[trackKey]);
+    document.getElementById('statusPhase').textContent = '🛑 遇到題目關卡！作答後繼續衝刺 5 秒';
+    document.getElementById('qPrompt').textContent = singleState.q.prompt;
+    document.getElementById('qStage').innerHTML = singleState.q.html;
+    setSingleBtns(true);
   }
 
-  // --- Main Animation Loop ---
+  function answerSingle(ans) {
+    if (singleState.phase !== 'question' || finished) return;
+    setSingleBtns(false);
+    const qObj = singleState.q;
+    save.counts[qObj.type] = (save.counts[qObj.type] || 0) + 1;
+    persist();
+    const fb = document.getElementById('fbBar');
+    if (ans === qObj.type) {
+      singleState.qIdx++;
+      singleState.boost = 1.6;
+      fb.className = 'fb-bar fb-good';
+      fb.textContent = `✅ 答對了！${qObj.exp} 噴射渦輪加速 5 秒！`;
+    } else {
+      singleState.qIdx++;
+      fb.className = 'fb-bar fb-bad';
+      fb.textContent = `❌ 再加油！${qObj.exp} 繼續開向下一題！`;
+    }
+    if (singleState.qIdx >= TOTAL_Q) {
+      finishRace('🎉 恭喜衝過終點線！', `你順利完成「${TRACK_SPECS[trackKey].name}」全部 ${TOTAL_Q} 題挑戰！`);
+    } else {
+      enterSingleDriving(fb.textContent);
+    }
+  }
+
+  function setSingleBtns(en) {
+    document.querySelectorAll('#singleControls .ans-btn').forEach(b => b.disabled = !en);
+  }
+
+  // --- Animation & Independent Viewport Renderer ---
   let lastTs = performance.now();
   function loop(now) {
     const dt = Math.min(0.1, (now - lastTs) / 1000);
@@ -708,55 +805,54 @@
     if (!finished && document.getElementById('eyeModal').style.display !== 'flex') {
       raceClock += dt;
       const spec = TRACK_SPECS[trackKey];
-      const anyMoving = mode === 'single'
-        ? (phase === 'driving')
-        : (pk.red.phase === 'driving' || pk.blue.phase === 'driving');
 
-      if (anyMoving) {
-        const extraBoost = (boostFlash > 0 || pk.red.boost > 0 || pk.blue.boost > 0) ? 1.6 : 1.0;
-        roadScroll += dt * spec.speedBase * extraBoost;
-      }
-
-      if (boostFlash > 0) boostFlash = Math.max(0, boostFlash - dt);
-      if (pk.red.boost > 0) pk.red.boost = Math.max(0, pk.red.boost - dt);
-      if (pk.blue.boost > 0) pk.blue.boost = Math.max(0, pk.blue.boost - dt);
-
-      if (mode === 'single') {
-        if (phase === 'driving') {
-          driveTimer -= dt;
-          const badge = document.getElementById('driveSecBadge');
-          if (badge) badge.textContent = `${Math.max(0, driveTimer).toFixed(1)}s`;
-          if (driveTimer <= 0) enterSingleQuestion();
-        }
-      } else {
-        let anyDrivingShown = false;
+      if (mode === 'pk') {
         ['red', 'blue'].forEach(t => {
           const st = pk[t];
+          if (st.boost > 0) st.boost = Math.max(0, st.boost - dt);
+          if (st.penalty > 0) st.penalty = Math.max(0, st.penalty - dt);
           if (st.phase === 'driving') {
+            const mult = st.boost > 0 ? 1.65 : (st.penalty > 0 ? 0.65 : 1.0);
+            st.scroll += dt * spec.speedBase * mult;
             st.driveTimer -= dt;
-            if (st.driveTimer <= 0) startPKQuestion(t);
-            else anyDrivingShown = true;
+            const secEl = document.getElementById(t === 'red' ? 'secRed' : 'secBlue');
+            if (secEl) secEl.textContent = `${Math.max(0, st.driveTimer).toFixed(1)}s`;
+            if (st.driveTimer <= 0) enterPKQuestion(t);
           }
         });
-        if (anyDrivingShown && pk.red.phase !== 'question' && pk.blue.phase !== 'question') {
-          showPKDrivingBanner();
+      } else {
+        const st = singleState;
+        if (st.boost > 0) st.boost = Math.max(0, st.boost - dt);
+        if (st.phase === 'driving') {
+          st.scroll += dt * spec.speedBase * (st.boost > 0 ? 1.65 : 1.0);
+          st.driveTimer -= dt;
+          const b = document.getElementById('driveSecBadge');
+          if (b) b.textContent = `${Math.max(0, st.driveTimer).toFixed(1)}s`;
+          if (st.driveTimer <= 0) enterSingleQuestion();
         }
       }
     }
 
-    draw3DRaceScene();
+    if (mode === 'pk') {
+      renderChaseView('canvasRed', pk.red, '#ef4444', '#fde047', '紅隊');
+      renderChaseView('canvasBlue', pk.blue, '#2563eb', '#38bdf8', '藍隊');
+    } else {
+      renderChaseView('singleCanvas', singleState, '#ef4444', '#facc15', '玩家');
+    }
+
     requestAnimationFrame(loop);
   }
 
-  // --- Pseudo-3D Mario-Kart / SuperTuxKart Chase-Cam Renderer ---
-  function draw3DRaceScene() {
-    const canvas = document.getElementById('raceCanvas');
+  function renderChaseView(canvasId, st, bodyCol, trimCol, tag) {
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
     const ctx = canvas.getContext('2d');
     const W = canvas.width, H = canvas.height;
     const spec = TRACK_SPECS[trackKey];
     const horizonY = Math.round(H * 0.42);
+    const moving = (st.phase === 'driving');
 
-    // 1. Sky Gradient + Clouds
+    // Sky
     const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
     skyGrad.addColorStop(0, spec.skyTop);
     skyGrad.addColorStop(0.65, spec.skyMid);
@@ -764,327 +860,150 @@
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, W, horizonY);
 
-    // Soft clouds
+    // Clouds
     ctx.fillStyle = 'rgba(255,255,255,0.65)';
-    for (let i = 0; i < 4; i++) {
-      const cx = ((i * 310 + animTime * 14) % (W + 200)) - 100;
-      const cy = 28 + (i % 2) * 20;
+    for (let i = 0; i < 3; i++) {
+      const cx = ((i * 220 + animTime * 12) % (W + 140)) - 70;
+      const cy = 22 + (i % 2) * 14;
       ctx.beginPath();
-      ctx.arc(cx, cy, 22, 0, Math.PI * 2);
-      ctx.arc(cx + 22, cy - 5, 26, 0, Math.PI * 2);
-      ctx.arc(cx + 46, cy, 20, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 16, 0, Math.PI * 2);
+      ctx.arc(cx + 16, cy - 4, 20, 0, Math.PI * 2);
+      ctx.arc(cx + 34, cy, 15, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // 2. Distant Mesas / Cliffs / Jungle Canopy (like SuperTuxKart screenshots)
-    const curveOffset = Math.sin(roadScroll * 0.08) * spec.curveAmp;
-    drawBackdropLandmarks(ctx, W, horizonY, spec, curveOffset);
+    const curveOffset = Math.sin(st.scroll * 0.08) * spec.curveAmp;
 
-    // 3. Pseudo-3D Scanline Road + Kerbs + Fences
+    // Horizon cliffs / jungle
+    const shift = curveOffset * 0.35;
+    ctx.fillStyle = spec.cliffCol;
+    for (let x = -40; x < W + 140; x += 150) {
+      ctx.beginPath();
+      ctx.arc(x + shift * 0.4, horizonY + 6, 85, Math.PI, 0);
+      ctx.fill();
+    }
+
+    // 3D Road Scanlines
     const roadHeight = H - horizonY;
-    const strips = 56;
+    const strips = 44;
     for (let i = 0; i < strips; i++) {
-      const t1 = i / strips;
-      const t2 = (i + 1) / strips;
-      // Perspective non-linear z
-      const p1 = Math.pow(t1, 1.65);
-      const p2 = Math.pow(t2, 1.65);
+      const p1 = Math.pow(i / strips, 1.65);
+      const p2 = Math.pow((i + 1) / strips, 1.65);
       const y1 = horizonY + p1 * roadHeight;
       const y2 = horizonY + p2 * roadHeight;
       const sliceH = Math.max(1.5, y2 - y1 + 0.6);
 
-      // Depth index for alternating stripes
-      const zDepth = (1 / (p2 + 0.06)) + roadScroll * 1.4;
+      const zDepth = (1 / (p2 + 0.06)) + st.scroll * 1.4;
       const alt = Math.floor(zDepth) % 2 === 0;
 
-      // Ground terrain
       ctx.fillStyle = alt ? spec.groundA : spec.groundB;
       ctx.fillRect(0, y1, W, sliceH);
 
-      // Road center curve
-      const bend1 = Math.pow(1 - p1, 2) * curveOffset;
-      const bend2 = Math.pow(1 - p2, 2) * curveOffset;
-      const cx1 = W * 0.5 + bend1;
-      const cx2 = W * 0.5 + bend2;
+      const cx1 = W * 0.5 + Math.pow(1 - p1, 2) * curveOffset;
+      const cx2 = W * 0.5 + Math.pow(1 - p2, 2) * curveOffset;
+      const hw1 = 30 + p1 * (W * 0.43);
+      const hw2 = 30 + p2 * (W * 0.43);
 
-      const halfW1 = 42 + p1 * (W * 0.43);
-      const halfW2 = 42 + p2 * (W * 0.43);
-
-      // Rumble strips (kerbs)
-      const kerb1 = halfW1 * 1.09;
-      const kerb2 = halfW2 * 1.09;
+      // Kerbs
       ctx.fillStyle = alt ? spec.rumbleA : spec.rumbleB;
       ctx.beginPath();
-      ctx.moveTo(cx1 - kerb1, y1);
-      ctx.lineTo(cx1 + kerb1, y1);
-      ctx.lineTo(cx2 + kerb2, y2 + 0.6);
-      ctx.lineTo(cx2 - kerb2, y2 + 0.6);
+      ctx.moveTo(cx1 - hw1 * 1.1, y1);
+      ctx.lineTo(cx1 + hw1 * 1.1, y1);
+      ctx.lineTo(cx2 + hw2 * 1.1, y2 + 0.6);
+      ctx.lineTo(cx2 - hw2 * 1.1, y2 + 0.6);
       ctx.fill();
 
-      // Asphalt / Dirt surface
+      // Road
       ctx.fillStyle = alt ? spec.roadA : spec.roadB;
       ctx.beginPath();
-      ctx.moveTo(cx1 - halfW1, y1);
-      ctx.lineTo(cx1 + halfW1, y1);
-      ctx.lineTo(cx2 + halfW2, y2 + 0.6);
-      ctx.lineTo(cx2 - halfW2, y2 + 0.6);
+      ctx.moveTo(cx1 - hw1, y1);
+      ctx.lineTo(cx1 + hw1, y1);
+      ctx.lineTo(cx2 + hw2, y2 + 0.6);
+      ctx.lineTo(cx2 - hw2, y2 + 0.6);
       ctx.fill();
 
-      // Center dashed divider
       if (alt) {
-        const lw1 = Math.max(1.5, halfW1 * 0.025);
-        const lw2 = Math.max(2, halfW2 * 0.025);
         ctx.fillStyle = 'rgba(255,255,255,0.75)';
         ctx.beginPath();
-        ctx.moveTo(cx1 - lw1, y1);
-        ctx.lineTo(cx1 + lw1, y1);
-        ctx.lineTo(cx2 + lw2, y2 + 0.6);
-        ctx.lineTo(cx2 - lw2, y2 + 0.6);
+        ctx.moveTo(cx1 - hw1 * 0.03, y1);
+        ctx.lineTo(cx1 + hw1 * 0.03, y1);
+        ctx.lineTo(cx2 + hw2 * 0.03, y2 + 0.6);
+        ctx.lineTo(cx2 - hw2 * 0.03, y2 + 0.6);
         ctx.fill();
       }
     }
 
-    // 4. Roadside Props (Wooden Fences / Cacti / Palm Trees)
-    drawRoadsideProps(ctx, W, H, horizonY, spec, curveOffset);
+    // Draw Kart in Center Chase-Cam
+    const prog = Math.min(1, st.qIdx / TOTAL_Q);
+    const kartY = H - 30 - prog * 18;
+    const kartSc = (W < 700 ? 0.92 : 1.12) - prog * 0.1;
+    const kartX = W * 0.5 + (moving ? Math.sin(animTime * 2.4) * 10 : 0);
+    draw3DKart(ctx, kartX, kartY, kartSc, bodyCol, trimCol, tag, moving, st.boost > 0);
 
-    // 5. 3D Rear-View Karts with Drivers, Exhaust Pipes, Shadows & Turbo Flames!
-    if (mode === 'single') {
-      const prog = Math.min(1, qIndex / TOTAL_Q);
-      // Forward surge as progress increases
-      const kartY = H - 36 - prog * 36;
-      const kartScale = 1.18 - prog * 0.22;
-      const kartX = W * 0.5 + Math.sin(animTime * 2.2) * 14;
-      draw3DKart(ctx, kartX, kartY, kartScale, '#ef4444', '#facc15', '玩家', phase === 'driving', boostFlash > 0);
-    } else {
-      const pRed = Math.min(1, pk.red.qIdx / TOTAL_Q);
-      const pBlue = Math.min(1, pk.blue.qIdx / TOTAL_Q);
-      // Higher progress = further ahead up the 3D road!
-      const redY = H - 34 - pRed * 62;
-      const blueY = H - 34 - pBlue * 62;
-      const redScale = 1.15 - pRed * 0.34;
-      const blueScale = 1.15 - pBlue * 0.34;
+    // Individual Screen HUD (Speedometer + Mini-Map + Time)
+    const kmh = moving ? (st.boost > 0 ? 152 : 114 + Math.floor(Math.sin(animTime * 8) * 4)) : 0;
+    ctx.fillStyle = 'rgba(15,23,42,0.78)';
+    ctx.beginPath(); ctx.roundRect(10, 8, 128, 26, 13); ctx.fill();
+    ctx.fillStyle = '#fde047';
+    ctx.font = 'bold 13px sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(`⚡ ${kmh} km/h`, 20, 25);
 
-      const redX = W * 0.42 + Math.pow(pRed, 1.3) * curveOffset * 0.35;
-      const blueX = W * 0.58 + Math.pow(pBlue, 1.3) * curveOffset * 0.35;
-
-      // Draw further kart first for proper depth occlusion
-      if (redY < blueY) {
-        draw3DKart(ctx, redX, redY, redScale, '#ef4444', '#fde047', '紅隊', pk.red.phase === 'driving', pk.red.boost > 0);
-        draw3DKart(ctx, blueX, blueY, blueScale, '#2563eb', '#38bdf8', '藍隊', pk.blue.phase === 'driving', pk.blue.boost > 0);
-      } else {
-        draw3DKart(ctx, blueX, blueY, blueScale, '#2563eb', '#38bdf8', '藍隊', pk.blue.phase === 'driving', pk.blue.boost > 0);
-        draw3DKart(ctx, redX, redY, redScale, '#ef4444', '#fde047', '紅隊', pk.red.phase === 'driving', pk.red.boost > 0);
-      }
-    }
-
-    // 6. Arcade Racing HUD (Mini-map + Lap/Question + Speedometer like screenshots!)
-    drawArcadeHUD(ctx, W, H, spec);
-  }
-
-  function drawBackdropLandmarks(ctx, W, horizonY, spec, curveOffset) {
-    const shift = curveOffset * 0.35;
-    if (spec.sceneryType === 'desert') {
-      // Red-rock mesas inspired by screenshot 2
-      ctx.fillStyle = spec.cliffCol;
-      ctx.beginPath();
-      ctx.moveTo(40 + shift, horizonY);
-      ctx.lineTo(80 + shift, horizonY - 82);
-      ctx.lineTo(240 + shift, horizonY - 76);
-      ctx.lineTo(290 + shift, horizonY);
-      ctx.fill();
-
-      ctx.fillStyle = spec.cliffShade;
-      ctx.beginPath();
-      ctx.moveTo(W - 310 + shift, horizonY);
-      ctx.lineTo(W - 260 + shift, horizonY - 68);
-      ctx.lineTo(W - 110 + shift, horizonY - 72);
-      ctx.lineTo(W - 60 + shift, horizonY);
-      ctx.fill();
-    } else if (spec.sceneryType === 'jungle') {
-      // Lush rainforest canopy inspired by screenshot 3
-      ctx.fillStyle = spec.cliffShade;
-      for (let x = -40; x < W + 120; x += 110) {
-        ctx.beginPath();
-        ctx.arc(x + shift * 0.5, horizonY - 12, 72, Math.PI, 0);
-        ctx.fill();
-      }
-    } else {
-      // Rolling green hills
-      ctx.fillStyle = spec.cliffCol;
-      for (let x = -60; x < W + 160; x += 190) {
-        ctx.beginPath();
-        ctx.arc(x + shift * 0.4, horizonY + 8, 115, Math.PI, 0);
-        ctx.fill();
-      }
-    }
-  }
-
-  function drawRoadsideProps(ctx, W, H, horizonY, spec, curveOffset) {
-    const roadHeight = H - horizonY;
-    for (let k = 1; k <= 6; k++) {
-      const raw = ((k / 6) + (roadScroll * 0.045)) % 1;
-      const p = Math.pow(raw, 1.8);
-      const y = horizonY + p * roadHeight;
-      const bend = Math.pow(1 - p, 2) * curveOffset;
-      const cx = W * 0.5 + bend;
-      const halfW = 42 + p * (W * 0.43);
-      const sc = 0.25 + p * 1.15;
-
-      // Left & right side props
-      [-1, 1].forEach(side => {
-        const px = cx + side * (halfW * 1.24);
-        if (spec.sceneryType === 'desert') {
-          // Wooden fence post + cactus
-          ctx.fillStyle = '#78350f';
-          ctx.fillRect(px - 4 * sc, y - 24 * sc, 8 * sc, 24 * sc);
-          ctx.fillStyle = '#15803d';
-          ctx.fillRect(px + side * 16 * sc - 4 * sc, y - 36 * sc, 8 * sc, 36 * sc);
-        } else {
-          // Pine / palm tree
-          ctx.fillStyle = '#713f12';
-          ctx.fillRect(px - 4 * sc, y - 16 * sc, 8 * sc, 16 * sc);
-          ctx.fillStyle = spec.sceneryType === 'jungle' ? '#14532d' : '#16a34a';
-          ctx.beginPath();
-          ctx.moveTo(px, y - 54 * sc);
-          ctx.lineTo(px - 22 * sc, y - 14 * sc);
-          ctx.lineTo(px + 22 * sc, y - 14 * sc);
-          ctx.fill();
-        }
-      });
-    }
+    // Mini track progress dot
+    const mx = W - 34, my = H - 34;
+    ctx.strokeStyle = 'rgba(255,255,255,0.65)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.roundRect(mx - 18, my - 20, 36, 40, 12); ctx.stroke();
+    const ang = -Math.PI / 2 + prog * Math.PI * 2;
+    ctx.fillStyle = bodyCol;
+    ctx.beginPath(); ctx.arc(mx + Math.cos(ang) * 16, my + Math.sin(ang) * 18, 5, 0, Math.PI * 2); ctx.fill();
   }
 
   function draw3DKart(ctx, x, y, sc, bodyCol, trimCol, tag, moving, boosting) {
     ctx.save();
     ctx.translate(x, y);
-    const bounce = moving ? Math.sin(animTime * 24) * 2.2 * sc : 0;
+    const bounce = moving ? Math.sin(animTime * 24) * 2 * sc : 0;
     ctx.translate(0, bounce);
     ctx.scale(sc, sc);
 
-    // Ground shadow
     ctx.fillStyle = 'rgba(0,0,0,0.42)';
-    ctx.beginPath();
-    ctx.ellipse(0, 14, 46, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.ellipse(0, 14, 44, 11, 0, 0, Math.PI * 2); ctx.fill();
 
-    // Rear big tires
     ctx.fillStyle = '#1e293b';
-    ctx.beginPath(); ctx.roundRect(-44, -6, 16, 22, 5); ctx.fill();
-    ctx.beginPath(); ctx.roundRect(28, -6, 16, 22, 5); ctx.fill();
-    // Tire tread highlights
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(-40, -2, 8, 4);
-    ctx.fillRect(32, -2, 8, 4);
+    ctx.beginPath(); ctx.roundRect(-42, -6, 15, 21, 5); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(27, -6, 15, 21, 5); ctx.fill();
 
-    // Rear chassis & bumper
     ctx.fillStyle = bodyCol;
-    ctx.beginPath();
-    ctx.roundRect(-32, -16, 64, 26, 8);
-    ctx.fill();
-    ctx.strokeStyle = '#ffffff';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(-30, -15, 60, 25, 8); ctx.fill();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2; ctx.stroke();
 
-    // Rear spoiler wing
     ctx.fillStyle = trimCol;
-    ctx.beginPath();
-    ctx.roundRect(-34, -25, 68, 7, 3);
-    ctx.fill();
+    ctx.beginPath(); ctx.roundRect(-32, -24, 64, 7, 3); ctx.fill();
 
-    // Twin exhaust pipes
     ctx.fillStyle = '#94a3b8';
-    ctx.beginPath(); ctx.arc(-16, 2, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(16, 2, 6, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#0f172a';
-    ctx.beginPath(); ctx.arc(-16, 2, 3.5, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(16, 2, 3.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(-15, 2, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(15, 2, 5.5, 0, Math.PI * 2); ctx.fill();
 
-    // Exhaust flames when moving / boosting
     if (moving) {
-      const fLen = boosting ? (22 + Math.random() * 14) : (10 + Math.random() * 6);
+      const fLen = boosting ? (22 + Math.random() * 12) : (10 + Math.random() * 5);
       const fCol = boosting ? '#38bdf8' : '#f97316';
-      [-16, 16].forEach(ex => {
+      [-15, 15].forEach(ex => {
         ctx.fillStyle = fCol;
-        ctx.beginPath();
-        ctx.moveTo(ex - 4, 4);
-        ctx.lineTo(ex, 4 + fLen);
-        ctx.lineTo(ex + 4, 4);
-        ctx.fill();
+        ctx.beginPath(); ctx.moveTo(ex - 4, 4); ctx.lineTo(ex, 4 + fLen); ctx.lineTo(ex + 4, 4); ctx.fill();
       });
     }
 
-    // Driver helmet & shoulders (rear view)
     ctx.fillStyle = '#f8fafc';
-    ctx.beginPath();
-    ctx.arc(0, -28, 12, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(0, -27, 11, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = bodyCol;
-    ctx.fillRect(-10, -31, 20, 5);
+    ctx.fillRect(-9, -30, 18, 5);
 
-    // Floating team/player badge above helmet
     ctx.fillStyle = 'rgba(15,23,42,0.85)';
-    ctx.beginPath();
-    ctx.roundRect(-24, -56, 48, 17, 8);
-    ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 11px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(tag, 0, -44);
+    ctx.beginPath(); ctx.roundRect(-22, -53, 44, 16, 8); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(tag, 0, -41);
 
     ctx.restore();
-  }
-
-  function drawArcadeHUD(ctx, W, H, spec) {
-    // Top-left Track & Question Counter
-    ctx.fillStyle = 'rgba(15,23,42,0.78)';
-    ctx.beginPath(); ctx.roundRect(12, 10, 290, 34, 17); ctx.fill();
-    ctx.fillStyle = '#fde047';
-    ctx.font = 'bold 15px sans-serif';
-    ctx.textAlign = 'left';
-    const qStatus = mode === 'single'
-      ? `${spec.name}｜第 ${Math.min(qIndex + 1, TOTAL_Q)}/${TOTAL_Q} 題`
-      : `紅 ${Math.min(pk.red.qIdx + 1, TOTAL_Q)}題 vs 藍 ${Math.min(pk.blue.qIdx + 1, TOTAL_Q)}題`;
-    ctx.fillText(qStatus, 26, 32);
-
-    // Top-right Race Timer
-    ctx.fillStyle = 'rgba(15,23,42,0.78)';
-    ctx.beginPath(); ctx.roundRect(W - 148, 10, 136, 34, 17); ctx.fill();
-    ctx.fillStyle = '#ffffff';
-    ctx.textAlign = 'right';
-    const mins = String(Math.floor(raceClock / 60)).padStart(2, '0');
-    const secs = (raceClock % 60).toFixed(1).padStart(4, '0');
-    ctx.fillText(`⏱ ${mins}:${secs}`, W - 24, 32);
-
-    // Bottom-left Mini Track Map (like Mario Kart / SuperTuxKart!)
-    const mx = 46, my = H - 48;
-    ctx.strokeStyle = 'rgba(255,255,255,0.6)';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.roundRect(mx - 26, my - 28, 52, 56, 16);
-    ctx.stroke();
-
-    const prog = mode === 'single' ? (qIndex / TOTAL_Q) : (pk.red.qIdx / TOTAL_Q);
-    const angle = -Math.PI / 2 + prog * Math.PI * 2;
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(mx + Math.cos(angle) * 24, my + Math.sin(angle) * 26, 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Bottom-right Speedometer Gauge
-    const sx = W - 54, sy = H - 46;
-    ctx.fillStyle = 'rgba(15,23,42,0.75)';
-    ctx.beginPath(); ctx.arc(sx, sy, 32, 0, Math.PI * 2); ctx.fill();
-    const isMoving = mode === 'single' ? (phase === 'driving') : (pk.red.phase === 'driving' || pk.blue.phase === 'driving');
-    const kmh = isMoving ? (boostFlash > 0 ? 148 : 112 + Math.floor(Math.sin(animTime * 8) * 5)) : 0;
-    ctx.strokeStyle = kmh > 120 ? '#38bdf8' : '#f59e0b';
-    ctx.lineWidth = 5;
-    ctx.beginPath();
-    ctx.arc(sx, sy, 25, Math.PI * 0.75, Math.PI * 0.75 + (kmh / 160) * Math.PI * 1.5);
-    ctx.stroke();
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 14px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(`${kmh}`, sx, sy + 5);
   }
 
   // --- Mode, Reset & Modals ---
@@ -1092,9 +1011,10 @@
     mode = m;
     document.getElementById('modeSingleBtn').classList.toggle('active', m === 'single');
     document.getElementById('modePkBtn').classList.toggle('pk-active', m === 'pk');
-    document.getElementById('singleControls').style.display = m === 'single' ? 'grid' : 'none';
-    document.getElementById('pkControls').style.display = m === 'pk' ? 'grid' : 'none';
+    document.getElementById('pkSplitArena').style.display = m === 'pk' ? 'grid' : 'none';
+    document.getElementById('standingsBox').style.display = m === 'pk' ? 'flex' : 'none';
     document.getElementById('pkOrderWrap').style.display = m === 'pk' ? 'flex' : 'none';
+    document.getElementById('singleArena').style.display = m === 'single' ? 'flex' : 'none';
     resetRace();
   }
 
@@ -1103,27 +1023,23 @@
     resetRace();
   }
 
-  function updateHud() {
-    const spec = TRACK_SPECS[trackKey];
-    document.getElementById('trackFeatureDesc').textContent = `賽道特色：${spec.feature}`;
-  }
-
   function resetRace() {
     finished = false;
     raceClock = 0;
-    qIndex = 0; driveTimer = DRIVE_SEC; currentQ = null; boostFlash = 0;
-    pk.red = { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0 };
-    pk.blue = { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0 };
-    document.getElementById('fbBar').className = 'fb-bar';
-    document.getElementById('fbBar').textContent = '🏁 引擎發動！每開 5 秒遇到 1 題，全賽道共 10 題！';
-    updateHud();
-    if (mode === 'single') {
-      enterSingleDriving('發車起跑！5 秒後遇見第 1 題！');
+    sharedDeck = [];
+    document.getElementById('trackFeatureDesc').textContent = `賽道特色：${TRACK_SPECS[trackKey].feature}`;
+
+    if (mode === 'pk') {
+      pk.red = { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0, scroll: 0, penalty: 0 };
+      pk.blue = { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0, scroll: 0, penalty: 0 };
+      updateStandings();
+      enterPKDriving('red', '💡 開 5 秒遇到 1 題，答對立刻噴射加速！', '');
+      enterPKDriving('blue', '💡 開 5 秒遇到 1 題，答對立刻噴射加速！', '');
     } else {
-      setPKEnabled('red', false); setPKEnabled('blue', false);
-      document.getElementById('pkRedState').textContent = '🚗 奔馳 5s...';
-      document.getElementById('pkBlueState').textContent = '🚗 奔馳 5s...';
-      showPKDrivingBanner();
+      singleState = { qIdx: 0, phase: 'driving', driveTimer: DRIVE_SEC, q: null, boost: 0, scroll: 0 };
+      document.getElementById('fbBar').className = 'fb-bar';
+      document.getElementById('fbBar').textContent = '🏁 引擎發動！每開 5 秒遇到 1 題，全賽道共 10 題！';
+      enterSingleDriving('發車起跑！5 秒後遇見第 1 題！');
     }
   }
 
