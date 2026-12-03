@@ -3,18 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>角角瑪利歐賽車：三年級三角形大挑戰</title>
+<title>角角瑪利歐賽車：三年級角與三角形大挑戰（考題強化版）</title>
 <style>
   :root {
-    --bg-sky: #e0f2fe;
-    --bg-track: #334155;
     --primary: #2563eb;
     --red-team: #ef4444;
     --red-dark: #b91c1c;
     --blue-team: #3b82f6;
     --blue-dark: #1d4ed8;
-    --accent-gold: #f59e0b;
-    --success: #10b981;
     --card-bg: #ffffff;
     --text-main: #1e293b;
   }
@@ -37,7 +33,6 @@
     overflow-x: hidden;
   }
 
-  /* Top-Anchored Control Bar */
   .top-bar {
     position: sticky;
     top: 0;
@@ -59,7 +54,7 @@
     align-items: center;
     gap: 8px;
     font-weight: 900;
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     color: #0f172a;
   }
 
@@ -68,7 +63,7 @@
     color: white;
     padding: 3px 8px;
     border-radius: 6px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .top-controls {
@@ -82,33 +77,21 @@
     border: 2px solid #cbd5e1;
     background: #f8fafc;
     color: #334155;
-    padding: 6px 11px;
+    padding: 6px 10px;
     border-radius: 8px;
     font-weight: 700;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     transition: all 0.15s;
   }
 
   .btn-top:hover { background: #e2e8f0; }
-  .btn-top.active {
-    background: #2563eb;
-    color: white;
-    border-color: #1d4ed8;
-  }
-  .btn-top.pk-active {
-    background: #dc2626;
-    color: white;
-    border-color: #991b1b;
-  }
-  .btn-top.tool-active {
-    background: #f59e0b;
-    color: white;
-    border-color: #d97706;
-  }
+  .btn-top.active { background: #2563eb; color: white; border-color: #1d4ed8; }
+  .btn-top.pk-active { background: #dc2626; color: white; border-color: #991b1b; }
+  .btn-top.tool-active { background: #f59e0b; color: white; border-color: #d97706; }
 
   .eye-timer-box {
     background: #ecfdf5;
@@ -117,10 +100,10 @@
     padding: 5px 10px;
     border-radius: 8px;
     font-weight: 800;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
   .eye-timer-box.warning {
     background: #fef3c7;
@@ -128,7 +111,6 @@
     color: #92400e;
   }
 
-  /* Main Container */
   .main-container {
     flex: 1;
     max-width: 1200px;
@@ -140,11 +122,10 @@
     gap: 10px;
   }
 
-  /* Track Area */
   .track-panel {
     background: #1e293b;
     border-radius: 14px;
-    padding: 12px 16px;
+    padding: 10px 14px;
     color: white;
     box-shadow: 0 6px 16px rgba(15, 23, 42, 0.25);
     border: 3px solid #475569;
@@ -154,8 +135,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 8px;
-    font-size: 0.95rem;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
     font-weight: 700;
     flex-wrap: wrap;
     gap: 6px;
@@ -163,7 +144,7 @@
 
   .stage-pill {
     background: #334155;
-    padding: 4px 10px;
+    padding: 3px 10px;
     border-radius: 999px;
     border: 1px solid #64748b;
     color: #fde047;
@@ -171,14 +152,14 @@
 
   .lane {
     position: relative;
-    height: 54px;
+    height: 48px;
     background: #334155;
     border-radius: 10px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     border: 2px dashed #64748b;
     display: flex;
     align-items: center;
-    padding: 0 48px 0 12px;
+    padding: 0 44px 0 10px;
     overflow: hidden;
   }
   .lane:last-child { margin-bottom: 0; }
@@ -186,19 +167,19 @@
   .lane-label {
     position: absolute;
     left: 10px;
-    top: 4px;
-    font-size: 0.75rem;
+    top: 3px;
+    font-size: 0.72rem;
     font-weight: 800;
-    opacity: 0.85;
+    opacity: 0.88;
     z-index: 2;
   }
 
   .finish-line {
     position: absolute;
-    right: 14px;
+    right: 12px;
     top: 0;
     bottom: 0;
-    width: 14px;
+    width: 12px;
     background-image: linear-gradient(45deg, #fff 25%, #000 25%),
                       linear-gradient(-45deg, #fff 25%, #000 25%),
                       linear-gradient(45deg, #000 75%, #fff 75%),
@@ -210,8 +191,8 @@
   .kart {
     position: absolute;
     left: 12px;
-    bottom: 4px;
-    font-size: 2rem;
+    bottom: 2px;
+    font-size: 1.85rem;
     transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s;
     z-index: 5;
     filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
@@ -219,18 +200,9 @@
     align-items: center;
   }
 
-  .kart-flip {
-    display: inline-block;
-    transform: scaleX(-1);
-  }
-
-  .kart.boost {
-    transform: scale(1.22) translateY(-3px);
-  }
-
-  .kart.spinout {
-    animation: spinCar 0.6s ease-in-out;
-  }
+  .kart-flip { display: inline-block; transform: scaleX(-1); }
+  .kart.boost { transform: scale(1.22) translateY(-3px); }
+  .kart.spinout { animation: spinCar 0.6s ease-in-out; }
 
   @keyframes spinCar {
     0% { transform: rotate(0deg); }
@@ -238,21 +210,8 @@
     100% { transform: rotate(720deg); }
   }
 
-  .boost-flame {
-    font-size: 1.1rem;
-    margin-right: -4px;
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
+  .boost-flame { font-size: 1rem; margin-right: -4px; opacity: 0; transition: opacity 0.2s; }
   .kart.boost .boost-flame { opacity: 1; }
-
-  /* Question & Canvas Stage */
-  .arena {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 10px;
-    flex: 1;
-  }
 
   .question-card {
     background: var(--card-bg);
@@ -265,42 +224,46 @@
     align-items: center;
     justify-content: space-between;
     position: relative;
-    min-height: 250px;
+    min-height: 280px;
   }
 
   .q-meta {
     width: 100%;
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
+    gap: 8px;
     font-weight: 800;
     color: #475569;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 
-  .difficulty-select {
-    padding: 4px 8px;
+  .select-pill {
+    padding: 5px 10px;
     border-radius: 8px;
-    border: 2px solid #cbd5e1;
-    font-weight: 700;
+    border: 2px solid #94a3b8;
+    font-weight: 800;
     font-family: inherit;
     background: #f8fafc;
-    color: #1e293b;
+    color: #0f172a;
+    font-size: 0.88rem;
   }
 
   .q-prompt {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
     font-weight: 900;
     color: #0f172a;
     text-align: center;
-    margin: 4px 0;
+    margin: 6px 0;
+    line-height: 1.4;
   }
 
   .svg-stage {
     position: relative;
     width: 100%;
-    max-width: 420px;
-    height: 210px;
+    max-width: 780px;
+    min-height: 220px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -308,26 +271,26 @@
     border-radius: 12px;
     border: 2px dashed #cbd5e1;
     overflow: hidden;
+    padding: 6px;
   }
 
   .text-only-box {
-    padding: 18px 24px;
-    font-size: 1.35rem;
+    padding: 16px 22px;
+    font-size: 1.25rem;
     font-weight: 800;
     color: #1e3a8a;
     text-align: center;
     line-height: 1.6;
   }
 
-  /* Feedback Banner */
   .feedback-banner {
     width: 100%;
     padding: 8px 12px;
     border-radius: 10px;
     font-weight: 800;
-    font-size: 1rem;
+    font-size: 0.98rem;
     text-align: center;
-    margin-top: 6px;
+    margin-top: 8px;
     min-height: 42px;
     display: flex;
     align-items: center;
@@ -338,7 +301,7 @@
   .fb-correct { background: #dcfce7; color: #166534; border: 2px solid #22c55e; }
   .fb-wrong { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; }
 
-  /* Controls Area (Bottom Big Buttons for Touch Screen) */
+  /* Single Answer Buttons */
   .controls-single {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -348,8 +311,8 @@
   .ans-btn {
     border: none;
     border-radius: 16px;
-    padding: 18px 10px;
-    font-size: 1.35rem;
+    padding: 16px 10px;
+    font-size: 1.25rem;
     font-weight: 900;
     color: white;
     cursor: pointer;
@@ -361,27 +324,16 @@
     justify-content: center;
     gap: 4px;
   }
-  .ans-btn:active {
-    transform: translateY(4px);
-    box-shadow: 0 1px 0 rgba(0,0,0,0.22);
-  }
-  .ans-btn:disabled {
-    opacity: 0.45;
-    cursor: not-allowed;
-    transform: none;
-  }
+  .ans-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 rgba(0,0,0,0.22); }
+  .ans-btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
 
   .btn-right { background: linear-gradient(180deg, #10b981, #059669); }
   .btn-acute { background: linear-gradient(180deg, #f59e0b, #d97706); }
   .btn-obtuse { background: linear-gradient(180deg, #8b5cf6, #6d28d9); }
 
-  .btn-sub {
-    font-size: 0.82rem;
-    font-weight: 700;
-    opacity: 0.92;
-  }
+  .btn-sub { font-size: 0.8rem; font-weight: 700; opacity: 0.92; }
 
-  /* Split PK Controls */
+  /* PK Controls */
   .controls-pk {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -405,7 +357,7 @@
     justify-content: space-between;
     align-items: center;
     font-weight: 900;
-    font-size: 1.05rem;
+    font-size: 1rem;
   }
   .red .team-pad-header { color: var(--red-dark); }
   .blue .team-pad-header { color: var(--blue-dark); }
@@ -419,8 +371,8 @@
   .pk-btn {
     border: none;
     border-radius: 12px;
-    padding: 16px 4px;
-    font-size: 1.15rem;
+    padding: 14px 4px;
+    font-size: 1.1rem;
     font-weight: 900;
     color: white;
     cursor: pointer;
@@ -429,10 +381,10 @@
   .pk-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
   .pk-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
-  /* Virtual Right-Angle Set Square (直角三角板) */
+  /* Virtual Right-Angle Set Square */
   .set-square {
     position: fixed;
-    top: 160px;
+    top: 170px;
     left: 50%;
     transform: translateX(-50%);
     width: 160px;
@@ -485,54 +437,35 @@
     box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     border: 4px solid #3b82f6;
   }
-  .modal-title {
-    font-size: 1.6rem;
-    font-weight: 900;
-    margin-bottom: 10px;
-    color: #0f172a;
-  }
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 14px 0;
-  }
-  .stat-box {
-    background: #f1f5f9;
-    padding: 10px 6px;
-    border-radius: 10px;
-    font-weight: 800;
-  }
-  .stat-val { font-size: 1.3rem; color: #2563eb; }
-
+  .modal-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 10px; color: #0f172a; }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0; }
+  .stat-box { background: #f1f5f9; padding: 10px 6px; border-radius: 10px; font-weight: 800; }
+  .stat-val { font-size: 1.25rem; color: #2563eb; }
   .primary-action-btn {
     background: linear-gradient(90deg, #2563eb, #1d4ed8);
     color: white;
     border: none;
     padding: 12px 24px;
     border-radius: 12px;
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 900;
     cursor: pointer;
     margin-top: 8px;
   }
 
   @media (max-width: 768px) {
-    .controls-pk {
-      grid-template-columns: 1fr;
-    }
-    .ans-btn { font-size: 1.15rem; padding: 14px 6px; }
-    .pk-btn { font-size: 1.05rem; padding: 14px 4px; }
+    .controls-pk { grid-template-columns: 1fr; }
+    .ans-btn { font-size: 1.1rem; padding: 14px 6px; }
+    .pk-btn { font-size: 1rem; padding: 12px 4px; }
   }
 </style>
 </head>
 <body>
 
-  <!-- Top Control Bar -->
   <header class="top-bar">
     <div class="brand">
       <span>🏎️ 角角瑪利歐賽車</span>
-      <span class="brand-badge">三上數學：角與三角形</span>
+      <span class="brand-badge">三上數學 5-3 考題強化版</span>
     </div>
 
     <div class="top-controls">
@@ -543,27 +476,23 @@
       <button class="btn-top" onclick="exportProgress()">💾 匯出進度</button>
       <button class="btn-top" onclick="document.getElementById('importFile').click()">📂 匯入</button>
       <input type="file" id="importFile" accept=".json" style="display:none" onchange="importProgress(event)">
-      <div id="eyeTimerBox" class="eye-timer-box" title="每30分鐘自動提醒護眼休息">
-        <span>👀 護眼倒數：</span>
+      <div id="eyeTimerBox" class="eye-timer-box">
+        <span>👀 護眼：</span>
         <span id="eyeTimerText">30:00</span>
       </div>
     </div>
   </header>
 
-  <!-- Main Game Area -->
   <main class="main-container">
-
-    <!-- Race Track -->
     <section class="track-panel">
       <div class="track-header">
-        <span id="trackTitle">🏁 個人大獎賽：第 1 圈（暖身草原）</span>
+        <span id="trackTitle">🏁 個人大獎賽：第 1 圈</span>
         <div style="display:flex; gap:8px; align-items:center;">
           <span id="streakBadge" class="stage-pill">🔥 連對：0 題</span>
           <button class="btn-top" style="padding:3px 9px; font-size:0.8rem;" onclick="resetRace()">🔄 重新起跑</button>
         </div>
       </div>
 
-      <!-- Single Mode Lane -->
       <div id="singleTrackArea">
         <div class="lane">
           <span class="lane-label">玩家賽車（目標：100m）</span>
@@ -574,17 +503,16 @@
         </div>
       </div>
 
-      <!-- PK Mode Lanes -->
       <div id="pkTrackArea" style="display:none;">
         <div class="lane" style="border-color: #f87171;">
-          <span class="lane-label" style="color:#fca5a5;">🔴 紅隊閃電號（0m）</span>
+          <span class="lane-label" style="color:#fca5a5;">🔴 紅隊閃電號（0m / 100m）</span>
           <div id="kartRed" class="kart" style="left: 12px;">
             <span class="boost-flame">🔥</span><span class="kart-flip">🏎️</span>
           </div>
           <div class="finish-line"></div>
         </div>
         <div class="lane" style="border-color: #60a5fa;">
-          <span class="lane-label" style="color:#93c5fd;">🔵 藍隊疾風號（0m）</span>
+          <span class="lane-label" style="color:#93c5fd;">🔵 藍隊疾風號（0m / 100m）</span>
           <div id="kartBlue" class="kart" style="left: 12px;">
             <span class="boost-flame">🔥</span><span class="kart-flip">🚙</span>
           </div>
@@ -593,81 +521,85 @@
       </div>
     </section>
 
-    <!-- Triangle Question Arena -->
     <section class="arena">
       <div class="question-card">
         <div class="q-meta">
           <span id="qNumberLabel">第 1 題</span>
-          <div>
-            <label for="difficultySelect" style="font-size:0.85rem;">出題難度：</label>
-            <select id="difficultySelect" class="difficulty-select" onchange="changeDifficulty()">
-              <option value="1">第1圈：基礎圖形（有直角記號）</option>
-              <option value="2">第2圈：旋轉挑戰（隱藏直角記號）</option>
-              <option value="3">第3圈：終極混合（圖形＋文字推理）</option>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <label for="qTypeModeSelect" style="font-size:0.84rem;">題型：</label>
+            <select id="qTypeModeSelect" class="select-pill" onchange="generateQuestion()">
+              <option value="mixed">全部考題混合</option>
+              <option value="triangle">三角形辨識（直角/銳角/鈍角）</option>
+              <option value="angle_mark">看圖認角（∠1、∠2…哪一種角）</option>
+              <option value="compare_two">哪一個角比較大？（比大小）</option>
+              <option value="sort_four">四個角從大到小排順序</option>
+              <option value="poly_right">多邊形裡有幾個直角？</option>
+            </select>
+
+            <label for="difficultySelect" style="font-size:0.84rem;">圈數：</label>
+            <select id="difficultySelect" class="select-pill" onchange="changeDifficulty()">
+              <option value="1">第1圈：基礎引導</option>
+              <option value="2">第2圈：旋轉挑戰</option>
+              <option value="3">第3圈：綜合推理</option>
             </select>
           </div>
         </div>
 
-        <div id="qPrompt" class="q-prompt">觀察下方的三角形，它是哪一種三角形？</div>
+        <div id="qPrompt" class="q-prompt">觀察下方的圖形，選出正確答案！</div>
 
-        <div id="svgStage" class="svg-stage">
-          <!-- Dynamic SVG injected here -->
-        </div>
+        <div id="svgStage" class="svg-stage"></div>
 
         <div id="feedbackBanner" class="feedback-banner fb-neutral">
-          💡 提示：用「直角」當標準來比比看！可開啟上方「📐 虛擬直角板」拖曳測量喔！
+          💡 提示：直角像牆角（90°），比直角小是「銳角」，比直角大是「鈍角」！
         </div>
       </div>
 
-      <!-- Single Player Answer Buttons -->
+      <!-- Single Answer Area -->
       <div id="singleControls" class="controls-single">
         <button class="ans-btn btn-right" onclick="handleSingleAnswer('right')">
-          <span>📐 直角三角形</span>
-          <span class="btn-sub">有 1 個直角（90°）</span>
+          <span>📐 直角 / 直角三角形</span>
+          <span class="btn-sub">剛好 90° 方角</span>
         </button>
         <button class="ans-btn btn-acute" onclick="handleSingleAnswer('acute')">
-          <span>⚡ 銳角三角形</span>
-          <span class="btn-sub">3 個角都比直角小</span>
+          <span>⚡ 銳角 / 銳角三角形</span>
+          <span class="btn-sub">比直角小（尖尖的）</span>
         </button>
         <button class="ans-btn btn-obtuse" onclick="handleSingleAnswer('obtuse')">
-          <span>🌙 鈍角三角形</span>
-          <span class="btn-sub">有 1 個角比直角大</span>
+          <span>🌙 鈍角 / 鈍角三角形</span>
+          <span class="btn-sub">比直角大（開開的）</span>
         </button>
       </div>
 
-      <!-- Split PK Answer Buttons -->
+      <!-- PK Answer Area -->
       <div id="pkControls" class="controls-pk" style="display:none;">
-        <!-- Red Team -->
         <div class="team-pad red" id="padRed">
           <div class="team-pad-header">
             <span>🔴 紅隊搶答區</span>
             <span id="statusRed">準備衝刺！</span>
           </div>
           <div class="pk-btn-row">
-            <button class="pk-btn btn-right" onclick="handlePKAnswer('red', 'right')">直角<br>三角形</button>
-            <button class="pk-btn btn-acute" onclick="handlePKAnswer('red', 'acute')">銳角<br>三角形</button>
-            <button class="pk-btn btn-obtuse" onclick="handlePKAnswer('red', 'obtuse')">鈍角<br>三角形</button>
+            <button class="pk-btn btn-right" onclick="handlePKAnswer('red', 'right')">直角類</button>
+            <button class="pk-btn btn-acute" onclick="handlePKAnswer('red', 'acute')">銳角類</button>
+            <button class="pk-btn btn-obtuse" onclick="handlePKAnswer('red', 'obtuse')">鈍角類</button>
           </div>
         </div>
 
-        <!-- Blue Team -->
         <div class="team-pad blue" id="padBlue">
           <div class="team-pad-header">
             <span>🔵 藍隊搶答區</span>
             <span id="statusBlue">準備衝刺！</span>
           </div>
           <div class="pk-btn-row">
-            <button class="pk-btn btn-right" onclick="handlePKAnswer('blue', 'right')">直角<br>三角形</button>
-            <button class="pk-btn btn-acute" onclick="handlePKAnswer('blue', 'acute')">銳角<br>三角形</button>
-            <button class="pk-btn btn-obtuse" onclick="handlePKAnswer('blue', 'obtuse')">鈍角<br>三角形</button>
+            <button class="pk-btn btn-right" onclick="handlePKAnswer('blue', 'right')">直角類</button>
+            <button class="pk-btn btn-acute" onclick="handlePKAnswer('blue', 'acute')">銳角類</button>
+            <button class="pk-btn btn-obtuse" onclick="handlePKAnswer('blue', 'obtuse')">鈍角類</button>
           </div>
         </div>
       </div>
     </section>
-
   </main>
 
-  <!-- Draggable Virtual Right-Angle Set Square -->
+  <!-- Draggable Set Square -->
   <div id="setSquare" class="set-square">
     <svg id="setSquareSvg" width="160" height="160" viewBox="0 0 160 160">
       <polygon points="15,145 15,20 140,145" fill="rgba(250, 204, 21, 0.35)" stroke="#d97706" stroke-width="3"/>
@@ -681,16 +613,16 @@
     </div>
   </div>
 
-  <!-- Victory / Result Modal -->
+  <!-- Victory Modal -->
   <div id="victoryModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="font-size:3.2rem;">🏆</div>
       <div id="victoryTitle" class="modal-title">恭喜衝過終點線！</div>
-      <p id="victoryDesc" style="font-size:1.1rem; font-weight:700; color:#475569;"></p>
+      <p id="victoryDesc" style="font-size:1.05rem; font-weight:700; color:#475569;"></p>
       <div class="stats-grid">
-        <div class="stat-box"><div>直角答對</div><div id="vRightStat" class="stat-val">0</div></div>
-        <div class="stat-box"><div>銳角答對</div><div id="vAcuteStat" class="stat-val">0</div></div>
-        <div class="stat-box"><div>鈍角答對</div><div id="vObtuseStat" class="stat-val">0</div></div>
+        <div class="stat-box"><div>直角類答對</div><div id="vRightStat" class="stat-val">0</div></div>
+        <div class="stat-box"><div>銳角類答對</div><div id="vAcuteStat" class="stat-val">0</div></div>
+        <div class="stat-box"><div>鈍角類答對</div><div id="vObtuseStat" class="stat-val">0</div></div>
       </div>
       <button class="primary-action-btn" onclick="closeModalAndRestart()">🏎️ 再玩一局</button>
     </div>
@@ -700,38 +632,30 @@
   <div id="statsModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-title">📊 累積學習戰績紀錄</div>
-      <p style="color:#64748b; font-weight:700;">系統會自動儲存在瀏覽器中，也可匯出 .json 備份</p>
       <div class="stats-grid">
-        <div class="stat-box"><div>直角正確率</div><div id="statRightRate" class="stat-val">0%</div></div>
-        <div class="stat-box"><div>銳角正確率</div><div id="statAcuteRate" class="stat-val">0%</div></div>
-        <div class="stat-box"><div>鈍角正確率</div><div id="statObtuseRate" class="stat-val">0%</div></div>
+        <div class="stat-box"><div>直角類正確率</div><div id="statRightRate" class="stat-val">0%</div></div>
+        <div class="stat-box"><div>銳角類正確率</div><div id="statAcuteRate" class="stat-val">0%</div></div>
+        <div class="stat-box"><div>鈍角類正確率</div><div id="statObtuseRate" class="stat-val">0%</div></div>
       </div>
       <p id="totalSolvedText" style="font-weight:800; color:#1e293b;">總計答對題數：0 題 ｜ 完賽次數：0 次</p>
       <button class="primary-action-btn" onclick="document.getElementById('statsModal').style.display='none'">繼續賽車</button>
     </div>
   </div>
 
-  <!-- Eye-Care 30-Minute Rest Modal -->
+  <!-- Eye-Care Modal -->
   <div id="eyeRestModal" class="modal-backdrop">
     <div class="modal-card" style="border-color:#10b981;">
       <div style="font-size:3.2rem;">🌲👀🌲</div>
       <div class="modal-title" style="color:#065f46;">護眼休息站時間到！</div>
-      <p style="font-size:1.05rem; font-weight:700; color:#334155; line-height:1.6;">
-        你已經專心玩了 30 分鐘囉！<br>
-        請起來動一動，看看窗外遠方 20 秒，讓眼睛休息一下。
-      </p>
-      <div id="restCountdownText" style="font-size:1.5rem; font-weight:900; color:#059669; margin:10px 0;">
-        休息倒數：03:00
-      </div>
-      <button class="btn-top" onclick="teacherUnlockEyeRest()">🔑 老師提前解鎖（輸入 3×6 答案）</button>
+      <p style="font-size:1.05rem; font-weight:700; color:#334155;">請離開螢幕看遠方 20 秒，讓眼睛休息一下喔！</p>
+      <div id="restCountdownText" style="font-size:1.5rem; font-weight:900; color:#059669; margin:10px 0;">休息倒數：03:00</div>
+      <button class="btn-top" onclick="teacherUnlockEyeRest()">🔑 老師提前解鎖（3×6 = ?）</button>
     </div>
   </div>
 
 <script>
-  // --- Persistent Save State ---
-  const STORAGE_KEY = 'triangle_kart_grade3_v1';
+  const STORAGE_KEY = 'triangle_kart_grade3_v2';
   let saveData = {
-    playerName: '三年六班小車手',
     totalWins: 0,
     stats: {
       right: { correct: 0, total: 0 },
@@ -752,9 +676,7 @@
   }
 
   function persistSave() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData));
-    } catch (e) {}
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saveData)); } catch (e) {}
   }
 
   function exportProgress() {
@@ -780,205 +702,302 @@
           alert('✅ 學習進度匯入成功！');
           updateEyeTimerUI();
         } else {
-          alert('⚠️ 檔案格式不正確，請選擇本遊戲匯出的 .json 檔案。');
+          alert('⚠️ 請選擇本遊戲匯出的 .json 檔案。');
         }
-      } catch (err) {
-        alert('⚠️ 讀取檔案失敗。');
-      }
+      } catch (err) { alert('⚠️ 讀取檔案失敗。'); }
     };
     reader.readAsText(file);
     event.target.value = '';
   }
 
-  // --- Game State ---
-  let gameMode = 'single'; // 'single' or 'pk'
+  let gameMode = 'single';
   let difficulty = 1;
   let questionCount = 1;
-  let singlePos = 0; // 0 to 100
-  let singleStreak = 0;
-  let redPos = 0;
-  let bluePos = 0;
+  let singlePos = 0, singleStreak = 0, redPos = 0, bluePos = 0;
   let currentQuestion = null;
   let isTransitioning = false;
-  let redLocked = false;
-  let blueLocked = false;
+  let redLocked = false, blueLocked = false;
 
-  // Text-based reasoning questions for Level 3
-  const textQuestions = [
-    { type: 'right', prompt: '文字推理題：一個三角形有 1 個直角和 2 個銳角，它是什麼三角形？', explanation: '只要有 1 個直角（90°），就是「直角三角形」！' },
-    { type: 'acute', prompt: '文字推理題：一個三角形的 3 個角都比直角小，它是什麼三角形？', explanation: '3 個角都是銳角（小於 90°），就是「銳角三角形」！' },
-    { type: 'obtuse', prompt: '文字推理題：一個三角形有 1 個角比直角大，另外 2 個角比直角小，它是什麼三角形？', explanation: '只要有 1 個鈍角（大於 90°），就是「鈍角三角形」！' },
-    { type: 'acute', prompt: '文字推理題：把一張正方形色紙沿著對角線剪開，剪出來的三角形是什麼三角形？', explanation: '正方形的角是直角（90°），對角線剪開會得到 1 個直角和 2 個 45° 銳角，這是「直角三角形」喔！（注意看清楚題目陷阱！）', overrideType: 'right' },
-    { type: 'obtuse', prompt: '文字推理題：時鐘指針在 4 點整時，時針、分針與兩針尖端連成的三角形，其中一個角是 120°，這是什麼三角形？', explanation: '120° 比直角 90° 大，是鈍角，所以這是「鈍角三角形」！' }
-  ];
+  function randInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
 
-  // --- Parametric Triangle Generator ---
+  function pickCategoryByAngle(deg) {
+    if (deg === 90) return 'right';
+    if (deg < 90) return 'acute';
+    return 'obtuse';
+  }
+
+  function angleNameZh(cat) {
+    if (cat === 'right') return '直角（90°）';
+    if (cat === 'acute') return '銳角（比直角小）';
+    return '鈍角（比直角大）';
+  }
+
+  // Build SVG for a single angle ray pair at vertex (cx, cy)
+  function buildAngleGroupSvg(cx, cy, deg, rotDeg, labelText, highlightColor = '#1e293b') {
+    const armLen = 56;
+    const r1 = (rotDeg * Math.PI) / 180;
+    const r2 = ((rotDeg + deg) * Math.PI) / 180;
+
+    const x1 = cx + Math.cos(r1) * armLen;
+    const y1 = cy + Math.sin(r1) * armLen;
+    const x2 = cx + Math.cos(r2) * armLen;
+    const y2 = cy + Math.sin(r2) * armLen;
+
+    // Arc
+    const arcR = 18;
+    const ax1 = cx + Math.cos(r1) * arcR;
+    const ay1 = cy + Math.sin(r1) * arcR;
+    const ax2 = cx + Math.cos(r2) * arcR;
+    const ay2 = cy + Math.sin(r2) * arcR;
+    const sweep = deg > 0 ? 1 : 0;
+
+    // Label position roughly outside bisector
+    const midR = ((rotDeg + deg / 2) * Math.PI) / 180;
+    const lx = cx + Math.cos(midR) * 28;
+    const ly = cy + Math.sin(midR) * 28;
+
+    return `
+      <g>
+        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${highlightColor}" stroke-width="3.2" stroke-linecap="round"/>
+        <line x1="${cx.toFixed(1)}" y1="${cy.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${highlightColor}" stroke-width="3.2" stroke-linecap="round"/>
+        <path d="M ${ax1.toFixed(1)} ${ay1.toFixed(1)} A ${arcR} ${arcR} 0 0 ${sweep} ${ax2.toFixed(1)} ${ay2.toFixed(1)}" fill="none" stroke="#ef4444" stroke-width="2.4"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="3.5" fill="#0f172a"/>
+        ${labelText ? `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="900" fill="#1d4ed8">${labelText}</text>` : ''}
+      </g>
+    `;
+  }
+
+  // --- Question Generators matching 5-3 & Comprehensive Test Styles ---
+  function makeAngleMarkQuestion() {
+    const categories = ['right', 'acute', 'obtuse'];
+    const targetCat = categories[randInt(0, 2)];
+    const deg = targetCat === 'right' ? 90 : (targetCat === 'acute' ? randInt(32, 74) : randInt(110, 150));
+    const rot = difficulty === 1 ? randInt(-20, 20) : randInt(0, 359);
+    const numLabel = `∠${randInt(1, 8)}`;
+
+    const svgHtml = `
+      <svg width="360" height="200" viewBox="0 0 360 200">
+        ${buildAngleGroupSvg(160, 115, deg, rot, numLabel, '#0f172a')}
+      </svg>
+    `;
+
+    return {
+      type: targetCat,
+      prompt: `看圖認角：圖中的 ${numLabel}（約 ${deg}°）是哪一種角？`,
+      svgHtml,
+      explanation: `${numLabel} 是${angleNameZh(targetCat)}！`
+    };
+  }
+
+  function makeCompareTwoAnglesQuestion() {
+    // Generate two distinct angles with different degrees and different categories (e.g. obtuse vs acute/right)
+    const pool = [
+      { cat: 'obtuse', deg: randInt(115, 148), tag: '甲' },
+      { cat: 'right', deg: 90, tag: '乙' },
+      { cat: 'acute', deg: randInt(35, 72), tag: '丙' }
+    ];
+    // Shuffle two to compare
+    const first = pool[randInt(0, 1)];
+    const second = pool[2];
+    const pair = Math.random() < 0.5 ? [first, second] : [second, first];
+    pair[0].tag = '甲';
+    pair[1].tag = '乙';
+
+    const bigger = pair[0].deg > pair[1].deg ? pair[0] : pair[1];
+    const svgHtml = `
+      <svg width="520" height="200" viewBox="0 0 520 200">
+        <line x1="260" y1="20" x2="260" y2="180" stroke="#cbd5e1" stroke-dasharray="6,6" stroke-width="2"/>
+        <text x="130" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#1d4ed8">甲角</text>
+        ${buildAngleGroupSvg(115, 125, pair[0].deg, randInt(-15, 15), '', '#0f172a')}
+        <text x="390" y="28" text-anchor="middle" font-size="16" font-weight="900" fill="#1d4ed8">乙角</text>
+        ${buildAngleGroupSvg(375, 125, pair[1].deg, randInt(-15, 15), '', '#0f172a')}
+      </svg>
+    `;
+
+    return {
+      type: bigger.cat,
+      prompt: `比大小：甲角和乙角，哪一個角比較大？它的種類屬於哪一類？（答案是「${bigger.tag}角」）`,
+      svgHtml,
+      explanation: `「${bigger.tag}角」比較大（約 ${bigger.deg}°），屬於${angleNameZh(bigger.cat)}！`
+    };
+  }
+
+  function makeSortFourAnglesQuestion() {
+    // 4 angles: obtuse (>110), right (90), acute mid (~55), acute small (~32)
+    const items = [
+      { name: '甲', deg: randInt(115, 145), cat: 'obtuse' },
+      { name: '乙', deg: 90, cat: 'right' },
+      { name: '丙', deg: randInt(50, 68), cat: 'acute' },
+      { name: '丁', deg: randInt(28, 42), cat: 'acute' }
+    ];
+    // Shuffle order on canvas
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = randInt(0, i);
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+
+    const sortedDesc = [...items].sort((a, b) => b.deg - a.deg);
+    const orderStr = sortedDesc.map(x => `${x.name}角`).join(' ＞ ');
+    const biggest = sortedDesc[0];
+
+    let groupsSvg = '';
+    items.forEach((it, idx) => {
+      const gx = 75 + idx * 145;
+      groupsSvg += `<text x="${gx}" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="#0f172a">${it.name}角</text>`;
+      groupsSvg += buildAngleGroupSvg(gx - 15, 125, it.deg, randInt(-15, 15), '', '#1e293b');
+    });
+
+    return {
+      type: biggest.cat,
+      prompt: `從大到小排順序：${orderStr}！最大的「${biggest.name}角」屬於哪一類？`,
+      svgHtml: `<svg width="620" height="200" viewBox="0 0 620 200">${groupsSvg}</svg>`,
+      explanation: `從大到小順序是：${orderStr}！最大的${biggest.name}角是${angleNameZh(biggest.cat)}。`
+    };
+  }
+
+  function makePolygonRightAngleQuestion() {
+    // Shapes inspired by 5-3 Q1 & Comprehensive Q1 (pentagon/house/L-shape with 0, 1, or 2 right angles)
+    const shapes = [
+      {
+        label: '五邊形（房子造型）',
+        rightCount: 2,
+        cat: 'right',
+        svg: `<polygon points="180,35 265,95 265,175 95,175 95,95" fill="#e2e8f0" stroke="#1e293b" stroke-width="3.5"/>
+              <polyline points="95,157 113,157 113,175" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+              <polyline points="247,175 247,157 265,157" fill="none" stroke="#dc2626" stroke-width="2.5"/>`
+      },
+      {
+        label: '梯形（無直角）',
+        rightCount: 0,
+        cat: 'obtuse',
+        svg: `<polygon points="115,55 245,55 280,165 80,165" fill="#e2e8f0" stroke="#1e293b" stroke-width="3.5"/>`
+      },
+      {
+        label: '尖銳星星角造型',
+        rightCount: 0,
+        cat: 'acute',
+        svg: `<polygon points="180,35 225,165 135,165" fill="#e2e8f0" stroke="#1e293b" stroke-width="3.5"/>`
+      }
+    ];
+    const picked = shapes[randInt(0, shapes.length - 1)];
+    return {
+      type: picked.cat,
+      prompt: `找直角與角特徵：「${picked.label}」有 ${picked.rightCount} 個直角，請選對應的角類別！`,
+      svgHtml: `<svg width="360" height="200" viewBox="0 0 360 200">${picked.svg}</svg>`,
+      explanation: `${picked.label}共有 ${picked.rightCount} 個直角（紅色方角記號處）。`
+    };
+  }
+
+  function makeTriangleQuestion() {
+    const types = ['right', 'acute', 'obtuse'];
+    const chosenType = types[randInt(0, 2)];
+    let pts = [];
+    let rightIdx = -1, obtuseIdx = -1, explanation = '';
+
+    if (chosenType === 'right') {
+      const w = 95 + Math.random() * 55;
+      const h = 80 + Math.random() * 55;
+      pts = [{ x: 0, y: 0 }, { x: w, y: 0 }, { x: 0, y: -h }];
+      rightIdx = 0;
+      explanation = '這個三角形有 1 個剛好 90° 的方正直角，是「直角三角形」！';
+    } else if (chosenType === 'acute') {
+      const a1 = (50 + Math.random() * 22) * Math.PI / 180;
+      const a2 = (50 + Math.random() * 22) * Math.PI / 180;
+      const base = 135;
+      const a3 = Math.PI - a1 - a2;
+      const sideB = base * Math.sin(a2) / Math.sin(a3);
+      pts = [{ x: 0, y: 0 }, { x: base, y: 0 }, { x: sideB * Math.cos(a1), y: -sideB * Math.sin(a1) }];
+      explanation = '3 個角都比直角小，是「銳角三角形」！';
+    } else {
+      const deg = 114 + Math.random() * 28;
+      const rad = deg * Math.PI / 180;
+      pts = [{ x: 0, y: 0 }, { x: 105, y: 0 }, { x: 105 * Math.cos(rad), y: -105 * Math.sin(rad) }];
+      obtuseIdx = 0;
+      explanation = `有一個角比直角大（約 ${Math.round(deg)}°），是「鈍角三角形」！`;
+    }
+
+    const rotDeg = difficulty === 1 ? randInt(-15, 15) : randInt(0, 359);
+    const rotRad = rotDeg * Math.PI / 180;
+    const cx = (pts[0].x + pts[1].x + pts[2].x) / 3;
+    const cy = (pts[0].y + pts[1].y + pts[2].y) / 3;
+    const rotated = pts.map(p => ({
+      x: (p.x - cx) * Math.cos(rotRad) - (p.y - cy) * Math.sin(rotRad),
+      y: (p.x - cx) * Math.sin(rotRad) + (p.y - cy) * Math.cos(rotRad)
+    }));
+
+    const minX = Math.min(...rotated.map(p => p.x));
+    const maxX = Math.max(...rotated.map(p => p.x));
+    const minY = Math.min(...rotated.map(p => p.y));
+    const maxY = Math.max(...rotated.map(p => p.y));
+    const scale = Math.min(250 / (maxX - minX), 140 / (maxY - minY));
+    const finalPts = rotated.map(p => ({
+      x: 180 + (p.x - (minX + maxX) / 2) * scale,
+      y: 100 + (p.y - (minY + maxY) / 2) * scale
+    }));
+
+    const [p0, p1, p2] = finalPts;
+    const polyStr = `${p0.x.toFixed(1)},${p0.y.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    let extras = '';
+    if (difficulty === 1 && rightIdx === 0) {
+      const verts = [p0, p1, p2];
+      const v1 = norm({ x: verts[2].x - verts[0].x, y: verts[2].y - verts[0].y });
+      const v2 = norm({ x: verts[1].x - verts[0].x, y: verts[1].y - verts[0].y });
+      const a = { x: verts[0].x + v1.x * 15, y: verts[0].y + v1.y * 15 };
+      const c = { x: verts[0].x + v2.x * 15, y: verts[0].y + v2.y * 15 };
+      const b = { x: a.x + v2.x * 15, y: a.y + v2.y * 15 };
+      extras = `<polyline points="${a.x.toFixed(1)},${a.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)} ${c.x.toFixed(1)},${c.y.toFixed(1)}" fill="none" stroke="#dc2626" stroke-width="3"/>`;
+    }
+
+    return {
+      type: chosenType,
+      prompt: '觀察下方的三角形，它是哪一種三角形？',
+      svgHtml: `<svg width="360" height="200" viewBox="0 0 360 200"><polygon points="${polyStr}" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>${extras}</svg>`,
+      explanation
+    };
+  }
+
+  function norm(v) {
+    const len = Math.hypot(v.x, v.y) || 1;
+    return { x: v.x / len, y: v.y / len };
+  }
+
   function generateQuestion() {
     isTransitioning = false;
     setSingleButtonsDisabled(false);
     if (!redLocked) setTeamButtonsDisabled('red', false);
     if (!blueLocked) setTeamButtonsDisabled('blue', false);
 
-    // Level 3 has 30% chance of text reasoning question
-    if (difficulty === 3 && Math.random() < 0.3) {
-      const tq = textQuestions[Math.floor(Math.random() * textQuestions.length)];
-      currentQuestion = {
-        isText: true,
-        type: tq.overrideType || tq.type,
-        prompt: tq.prompt,
-        explanation: tq.explanation
-      };
-      document.getElementById('qPrompt').textContent = '動動腦想一想，選出正確的三角形名稱！';
-      document.getElementById('svgStage').innerHTML = `<div class="text-only-box">${tq.prompt}</div>`;
-      return;
-    }
+    const modeSel = document.getElementById('qTypeModeSelect').value;
+    let q = null;
 
-    const types = ['right', 'acute', 'obtuse'];
-    const chosenType = types[Math.floor(Math.random() * types.length)];
-    let pts = [];
-    let rightVertexIdx = -1;
-    let obtuseVertexIdx = -1;
-    let explanation = '';
-
-    if (chosenType === 'right') {
-      // Right triangle at vertex 0 (0,0), vertex 1 (w,0), vertex 2 (0,-h)
-      const w = 95 + Math.random() * 55;
-      const h = 80 + Math.random() * 55;
-      pts = [
-        { x: 0, y: 0 },
-        { x: w, y: 0 },
-        { x: 0, y: -h }
+    if (modeSel === 'mixed') {
+      const gens = [
+        makeTriangleQuestion,
+        makeAngleMarkQuestion,
+        makeCompareTwoAnglesQuestion,
+        makeSortFourAnglesQuestion,
+        makePolygonRightAngleQuestion
       ];
-      rightVertexIdx = 0;
-      explanation = '這個三角形有 1 個剛好 90° 的方正直角，所以是「直角三角形」！';
-    } else if (chosenType === 'acute') {
-      // Acute triangle: angles strictly between 48° and 76° so clearly acute
-      const a1 = (50 + Math.random() * 24) * Math.PI / 180;
-      const a2 = (50 + Math.random() * 24) * Math.PI / 180;
-      const base = 135;
-      // Law of sines to find vertex 2
-      const a3 = Math.PI - a1 - a2;
-      const sideB = base * Math.sin(a2) / Math.sin(a3);
-      pts = [
-        { x: 0, y: 0 },
-        { x: base, y: 0 },
-        { x: sideB * Math.cos(a1), y: -sideB * Math.sin(a1) }
-      ];
-      explanation = '這 3 個角都比直角（90°）還要尖、還要小，所以是「銳角三角形」！';
+      q = gens[randInt(0, gens.length - 1)]();
+    } else if (modeSel === 'triangle') {
+      q = makeTriangleQuestion();
+    } else if (modeSel === 'angle_mark') {
+      q = makeAngleMarkQuestion();
+    } else if (modeSel === 'compare_two') {
+      q = makeCompareTwoAnglesQuestion();
+    } else if (modeSel === 'sort_four') {
+      q = makeSortFourAnglesQuestion();
     } else {
-      // Obtuse triangle: vertex 0 has angle between 112° and 142°
-      const obtuseDeg = 112 + Math.random() * 30;
-      const obtuseRad = obtuseDeg * Math.PI / 180;
-      const s1 = 85 + Math.random() * 35;
-      const s2 = 85 + Math.random() * 35;
-      pts = [
-        { x: 0, y: 0 },
-        { x: s1, y: 0 },
-        { x: s2 * Math.cos(obtuseRad), y: -s2 * Math.sin(obtuseRad) }
-      ];
-      obtuseVertexIdx = 0;
-      explanation = `它有一個張得開開的大角（約 ${Math.round(obtuseDeg)}°），比直角還大，所以是「鈍角三角形」！`;
+      q = makePolygonRightAngleQuestion();
     }
 
-    // Rotate polygon according to difficulty
-    let rotDeg = 0;
-    if (difficulty === 1) {
-      // Slight tilt (-15 to +15 deg) or standard orientation
-      rotDeg = (Math.random() < 0.5) ? 0 : (Math.random() * 30 - 15);
-    } else {
-      rotDeg = Math.floor(Math.random() * 360);
-    }
-    const rotRad = rotDeg * Math.PI / 180;
-
-    // Rotate around centroid and fit into 360x190 SVG box
-    const cx = (pts[0].x + pts[1].x + pts[2].x) / 3;
-    const cy = (pts[0].y + pts[1].y + pts[2].y) / 3;
-    let rotated = pts.map(p => {
-      const dx = p.x - cx;
-      const dy = p.y - cy;
-      return {
-        x: dx * Math.cos(rotRad) - dy * Math.sin(rotRad),
-        y: dx * Math.sin(rotRad) + dy * Math.cos(rotRad)
-      };
-    });
-
-    // Normalize to center of 380x195 SVG
-    const minX = Math.min(...rotated.map(p => p.x));
-    const maxX = Math.max(...rotated.map(p => p.x));
-    const minY = Math.min(...rotated.map(p => p.y));
-    const maxY = Math.max(...rotated.map(p => p.y));
-    const scale = Math.min(260 / (maxX - minX), 145 / (maxY - minY));
-
-    const finalPts = rotated.map(p => ({
-      x: 190 + (p.x - (minX + maxX) / 2) * scale,
-      y: 98 + (p.y - (minY + maxY) / 2) * scale
-    }));
-
-    currentQuestion = {
-      isText: false,
-      type: chosenType,
-      pts: finalPts,
-      rightVertexIdx,
-      obtuseVertexIdx,
-      showRightSymbol: (difficulty === 1),
-      explanation
-    };
-
-    document.getElementById('qPrompt').textContent = '觀察下方的三角形，它是哪一種三角形？';
-    renderTriangleSVG(false);
+    currentQuestion = q;
+    document.getElementById('qPrompt').textContent = q.prompt;
+    document.getElementById('svgStage').innerHTML = q.svgHtml;
   }
 
-  function renderTriangleSVG(revealHint) {
-    if (!currentQuestion || currentQuestion.isText) return;
-    const [p0, p1, p2] = currentQuestion.pts;
-    const pointsStr = `${p0.x.toFixed(1)},${p0.y.toFixed(1)} ${p1.x.toFixed(1)},${p1.y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
-
-    let extras = '';
-
-    // Draw angle arcs at all 3 vertices
-    const verts = [p0, p1, p2];
-    for (let i = 0; i < 3; i++) {
-      const curr = verts[i];
-      const prev = verts[(i + 2) % 3];
-      const next = verts[(i + 1) % 3];
-
-      const v1 = normalize({ x: prev.x - curr.x, y: prev.y - curr.y });
-      const v2 = normalize({ x: next.x - curr.x, y: next.y - curr.y });
-
-      if (i === currentQuestion.rightVertexIdx && (currentQuestion.showRightSymbol || revealHint)) {
-        // Draw right-angle square symbol
-        const sz = 16;
-        const a = { x: curr.x + v1.x * sz, y: curr.y + v1.y * sz };
-        const c = { x: curr.x + v2.x * sz, y: curr.y + v2.y * sz };
-        const b = { x: a.x + v2.x * sz, y: a.y + v2.y * sz };
-        extras += `<polyline points="${a.x.toFixed(1)},${a.y.toFixed(1)} ${b.x.toFixed(1)},${b.y.toFixed(1)} ${c.x.toFixed(1)},${c.y.toFixed(1)}" fill="none" stroke="#dc2626" stroke-width="3"/>`;
-      } else {
-        // Draw small arc
-        const r = (revealHint && i === currentQuestion.obtuseVertexIdx) ? 24 : 16;
-        const start = { x: curr.x + v1.x * r, y: curr.y + v1.y * r };
-        const end = { x: curr.x + v2.x * r, y: curr.y + v2.y * r };
-        const cross = v1.x * v2.y - v1.y * v2.x;
-        const sweep = cross > 0 ? 1 : 0;
-        const strokeCol = (revealHint && i === currentQuestion.obtuseVertexIdx) ? '#dc2626' : '#3b82f6';
-        const strokeW = (revealHint && i === currentQuestion.obtuseVertexIdx) ? '3.5' : '2';
-        extras += `<path d="M ${start.x.toFixed(1)} ${start.y.toFixed(1)} A ${r} ${r} 0 0 ${sweep} ${end.x.toFixed(1)} ${end.y.toFixed(1)}" fill="none" stroke="${strokeCol}" stroke-width="${strokeW}"/>`;
-      }
-    }
-
-    document.getElementById('svgStage').innerHTML = `
-      <svg width="380" height="195" viewBox="0 0 380 195">
-        <polygon points="${pointsStr}" fill="#dbeafe" stroke="#1d4ed8" stroke-width="4" stroke-linejoin="round"/>
-        ${extras}
-      </svg>
-    `;
-  }
-
-  function normalize(v) {
-    const len = Math.hypot(v.x, v.y) || 1;
-    return { x: v.x / len, y: v.y / len };
-  }
-
-  // --- Answer Handling: Single Player ---
   function handleSingleAnswer(ans) {
     if (isTransitioning) return;
     isTransitioning = true;
@@ -986,31 +1005,24 @@
 
     const correctType = currentQuestion.type;
     saveData.stats[correctType].total++;
-
     const fb = document.getElementById('feedbackBanner');
     const kart = document.getElementById('kartSingle');
 
     if (ans === correctType) {
       saveData.stats[correctType].correct++;
       singleStreak++;
-      const boostBonus = singleStreak >= 3 ? 16 : 12;
-      singlePos = Math.min(100, singlePos + boostBonus);
-
+      const step = singleStreak >= 3 ? 16 : 12;
+      singlePos = Math.min(100, singlePos + step);
       kart.classList.add('boost');
       setTimeout(() => kart.classList.remove('boost'), 650);
-
-      const skillName = ans === 'right' ? '📐 直角渦輪衝刺！' : (ans === 'acute' ? '⚡ 尖銳疾風加速！' : '🌙 廣角甩尾超車！');
-      const bonusMsg = singleStreak >= 3 ? `（🔥 ${singleStreak} 連勝加速菇啟動！）` : '';
       fb.className = 'feedback-banner fb-correct';
-      fb.textContent = `✅ 答對了！${skillName}${bonusMsg} ${currentQuestion.explanation}`;
+      fb.textContent = `✅ 答對了！賽車衝刺 +${step}m！${currentQuestion.explanation}`;
     } else {
       singleStreak = 0;
       kart.classList.add('spinout');
       setTimeout(() => kart.classList.remove('spinout'), 650);
-      renderTriangleSVG(true); // Reveal hint on diagram
-
       fb.className = 'feedback-banner fb-wrong';
-      fb.textContent = `❌ 差一點點！${currentQuestion.explanation}`;
+      fb.textContent = `❌ 再想想！${currentQuestion.explanation}`;
     }
 
     persistSave();
@@ -1019,19 +1031,18 @@
     if (singlePos >= 100) {
       saveData.totalWins++;
       persistSave();
-      setTimeout(() => showVictory('🎉 恭喜個人大獎賽完賽！', `你成功衝過 100 公尺終點線，展現超強三角形判斷力！`), 700);
+      setTimeout(() => showVictory('🎉 恭喜衝過終點線！', '你完成本回合賽車挑戰！'), 700);
     } else {
       setTimeout(() => {
         questionCount++;
         document.getElementById('qNumberLabel').textContent = `第 ${questionCount} 題`;
         fb.className = 'feedback-banner fb-neutral';
-        fb.textContent = '💡 提示：用「直角」當標準來比比看！';
+        fb.textContent = '💡 提示：可開啟上方「📐 虛擬直角板」比對角的大小喔！';
         generateQuestion();
       }, ans === correctType ? 1200 : 2200);
     }
   }
 
-  // --- Answer Handling: Classroom Split PK ---
   function handlePKAnswer(team, ans) {
     if (isTransitioning) return;
     if (team === 'red' && redLocked) return;
@@ -1049,18 +1060,16 @@
 
       if (team === 'red') {
         redPos = Math.min(100, redPos + 14);
-        const kart = document.getElementById('kartRed');
-        kart.classList.add('boost');
-        setTimeout(() => kart.classList.remove('boost'), 650);
-        document.getElementById('statusRed').textContent = '🔥 搶答成功衝刺！';
+        document.getElementById('kartRed').classList.add('boost');
+        setTimeout(() => document.getElementById('kartRed').classList.remove('boost'), 650);
+        document.getElementById('statusRed').textContent = '🔥 搶答成功！';
         fb.className = 'feedback-banner fb-correct';
         fb.textContent = `🔴 紅隊搶答成功！${currentQuestion.explanation}`;
       } else {
         bluePos = Math.min(100, bluePos + 14);
-        const kart = document.getElementById('kartBlue');
-        kart.classList.add('boost');
-        setTimeout(() => kart.classList.remove('boost'), 650);
-        document.getElementById('statusBlue').textContent = '🔥 搶答成功衝刺！';
+        document.getElementById('kartBlue').classList.add('boost');
+        setTimeout(() => document.getElementById('kartBlue').classList.remove('boost'), 650);
+        document.getElementById('statusBlue').textContent = '🔥 搶答成功！';
         fb.className = 'feedback-banner fb-correct';
         fb.textContent = `🔵 藍隊搶答成功！${currentQuestion.explanation}`;
       }
@@ -1070,7 +1079,7 @@
 
       if (redPos >= 100 || bluePos >= 100) {
         const winner = redPos >= 100 ? '🔴 紅隊閃電號 獲勝！' : '🔵 藍隊疾風號 獲勝！';
-        setTimeout(() => showVictory(`🏆 ${winner}`, '兩隊表現都非常精彩，三角形幾何判斷力滿分！'), 750);
+        setTimeout(() => showVictory(`🏆 ${winner}`, '雙隊 PK 精彩完賽！'), 750);
       } else {
         setTimeout(() => {
           questionCount++;
@@ -1083,17 +1092,15 @@
         }, 1500);
       }
     } else {
-      // Wrong team gets 2-second banana-peel cooldown; other team can still answer!
       persistSave();
       if (team === 'red') {
         redLocked = true;
         setTeamButtonsDisabled('red', true);
-        document.getElementById('statusRed').textContent = '🍌 踩到香蕉皮（冷卻2秒）';
-        const kart = document.getElementById('kartRed');
-        kart.classList.add('spinout');
-        setTimeout(() => kart.classList.remove('spinout'), 600);
+        document.getElementById('statusRed').textContent = '🍌 打滑冷卻2秒';
+        document.getElementById('kartRed').classList.add('spinout');
+        setTimeout(() => document.getElementById('kartRed').classList.remove('spinout'), 600);
         fb.className = 'feedback-banner fb-wrong';
-        fb.textContent = '🔴 紅隊答錯打滑中！🔵 藍隊快把握機會補答！';
+        fb.textContent = '🔴 紅隊答錯打滑中！🔵 藍隊快補答！';
         setTimeout(() => {
           redLocked = false;
           if (!isTransitioning) {
@@ -1104,12 +1111,11 @@
       } else {
         blueLocked = true;
         setTeamButtonsDisabled('blue', true);
-        document.getElementById('statusBlue').textContent = '🍌 踩到香蕉皮（冷卻2秒）';
-        const kart = document.getElementById('kartBlue');
-        kart.classList.add('spinout');
-        setTimeout(() => kart.classList.remove('spinout'), 600);
+        document.getElementById('statusBlue').textContent = '🍌 打滑冷卻2秒';
+        document.getElementById('kartBlue').classList.add('spinout');
+        setTimeout(() => document.getElementById('kartBlue').classList.remove('spinout'), 600);
         fb.className = 'feedback-banner fb-wrong';
-        fb.textContent = '🔵 藍隊答錯打滑中！🔴 紅隊快把握機會補答！';
+        fb.textContent = '🔵 藍隊答錯打滑中！🔴 紅隊快補答！';
         setTimeout(() => {
           blueLocked = false;
           if (!isTransitioning) {
@@ -1121,63 +1127,45 @@
     }
   }
 
-  // --- UI Helpers ---
   function updateTrackUI() {
-    // Max left percentage approx 86% so kart stops right at finish line
     document.getElementById('kartSingle').style.left = `calc(12px + ${singlePos * 0.84}%)`;
     document.getElementById('streakBadge').textContent = `🔥 連對：${singleStreak} 題`;
-
     document.getElementById('kartRed').style.left = `calc(12px + ${redPos * 0.84}%)`;
     document.getElementById('kartBlue').style.left = `calc(12px + ${bluePos * 0.84}%)`;
-
     document.querySelector('#pkTrackArea .lane:nth-child(1) .lane-label').textContent = `🔴 紅隊閃電號（${redPos}m / 100m）`;
     document.querySelector('#pkTrackArea .lane:nth-child(2) .lane-label').textContent = `🔵 藍隊疾風號（${bluePos}m / 100m）`;
   }
 
-  function setSingleButtonsDisabled(disabled) {
-    document.querySelectorAll('#singleControls .ans-btn').forEach(b => b.disabled = disabled);
+  function setSingleButtonsDisabled(d) {
+    document.querySelectorAll('#singleControls .ans-btn').forEach(b => b.disabled = d);
   }
-
-  function setTeamButtonsDisabled(team, disabled) {
-    const padId = team === 'red' ? '#padRed' : '#padBlue';
-    document.querySelectorAll(`${padId} .pk-btn`).forEach(b => b.disabled = disabled);
+  function setTeamButtonsDisabled(team, d) {
+    const id = team === 'red' ? '#padRed' : '#padBlue';
+    document.querySelectorAll(`${id} .pk-btn`).forEach(b => b.disabled = d);
   }
 
   function switchMode(mode) {
     gameMode = mode;
     document.getElementById('btnModeSingle').className = mode === 'single' ? 'btn-top active' : 'btn-top';
     document.getElementById('btnModePK').className = mode === 'pk' ? 'btn-top pk-active' : 'btn-top';
-
     document.getElementById('singleTrackArea').style.display = mode === 'single' ? 'block' : 'none';
     document.getElementById('pkTrackArea').style.display = mode === 'pk' ? 'block' : 'none';
-
     document.getElementById('singleControls').style.display = mode === 'single' ? 'grid' : 'none';
     document.getElementById('pkControls').style.display = mode === 'pk' ? 'grid' : 'none';
-
     document.getElementById('streakBadge').style.display = mode === 'single' ? 'inline-block' : 'none';
     resetRace();
   }
 
   function changeDifficulty() {
     difficulty = parseInt(document.getElementById('difficultySelect').value, 10);
-    const names = {
-      1: '第 1 圈（暖身草原）',
-      2: '第 2 圈（旋轉沙漠）',
-      3: '第 3 圈（彩虹終極賽道）'
-    };
     document.getElementById('trackTitle').textContent =
-      gameMode === 'single' ? `🏁 個人大獎賽：${names[difficulty]}` : `⚔️ 大屏雙隊 PK：${names[difficulty]}`;
+      gameMode === 'single' ? `🏁 個人大獎賽：第 ${difficulty} 圈` : `⚔️ 大屏雙隊 PK：第 ${difficulty} 圈`;
     generateQuestion();
   }
 
   function resetRace() {
-    singlePos = 0;
-    singleStreak = 0;
-    redPos = 0;
-    bluePos = 0;
-    questionCount = 1;
-    redLocked = false;
-    blueLocked = false;
+    singlePos = 0; singleStreak = 0; redPos = 0; bluePos = 0; questionCount = 1;
+    redLocked = false; blueLocked = false;
     document.getElementById('qNumberLabel').textContent = '第 1 題';
     document.getElementById('statusRed').textContent = '準備衝刺！';
     document.getElementById('statusBlue').textContent = '準備衝刺！';
@@ -1200,132 +1188,84 @@
   }
 
   function openStatsModal() {
-    const calcRate = (obj) => obj.total === 0 ? '尚未作答' : `${Math.round((obj.correct / obj.total) * 100)}%`;
-    document.getElementById('statRightRate').textContent = calcRate(saveData.stats.right);
-    document.getElementById('statAcuteRate').textContent = calcRate(saveData.stats.acute);
-    document.getElementById('statObtuseRate').textContent = calcRate(saveData.stats.obtuse);
-    const totalCorrect = saveData.stats.right.correct + saveData.stats.acute.correct + saveData.stats.obtuse.correct;
-    document.getElementById('totalSolvedText').textContent = `總計答對題數：${totalCorrect} 題 ｜ 個人完賽次數：${saveData.totalWins} 次`;
+    const rate = (o) => o.total === 0 ? '尚未作答' : `${Math.round((o.correct / o.total) * 100)}%`;
+    document.getElementById('statRightRate').textContent = rate(saveData.stats.right);
+    document.getElementById('statAcuteRate').textContent = rate(saveData.stats.acute);
+    document.getElementById('statObtuseRate').textContent = rate(saveData.stats.obtuse);
+    const sum = saveData.stats.right.correct + saveData.stats.acute.correct + saveData.stats.obtuse.correct;
+    document.getElementById('totalSolvedText').textContent = `總計答對題數：${sum} 題 ｜ 完賽次數：${saveData.totalWins} 次`;
     document.getElementById('statsModal').style.display = 'flex';
   }
 
-  // --- Virtual Set Square (Draggable & Rotatable) ---
-  let sqVisible = false;
-  let sqAngle = 0;
+  let sqVisible = false, sqAngle = 0;
   function toggleSetSquare() {
     sqVisible = !sqVisible;
-    const sq = document.getElementById('setSquare');
-    const btn = document.getElementById('btnSetSquare');
-    sq.style.display = sqVisible ? 'block' : 'none';
-    btn.classList.toggle('tool-active', sqVisible);
+    document.getElementById('setSquare').style.display = sqVisible ? 'block' : 'none';
+    document.getElementById('btnSetSquare').classList.toggle('tool-active', sqVisible);
   }
-
-  function rotateSetSquare(delta) {
-    sqAngle = (sqAngle + delta) % 360;
+  function rotateSetSquare(d) {
+    sqAngle = (sqAngle + d) % 360;
     document.getElementById('setSquareSvg').style.transform = `rotate(${sqAngle}deg)`;
   }
 
   (function initDragSetSquare() {
     const sq = document.getElementById('setSquare');
-    let isDragging = false, startX = 0, startY = 0, origLeft = 0, origTop = 0;
-
-    const onDown = (e) => {
+    let dragging = false, sx = 0, sy = 0, ol = 0, ot = 0;
+    const down = (e) => {
       if (e.target.tagName === 'BUTTON') return;
-      isDragging = true;
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      const rect = sq.getBoundingClientRect();
-      sq.style.transform = 'none';
-      sq.style.left = rect.left + 'px';
-      sq.style.top = rect.top + 'px';
-      startX = clientX;
-      startY = clientY;
-      origLeft = rect.left;
-      origTop = rect.top;
+      dragging = true;
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      const r = sq.getBoundingClientRect();
+      sq.style.transform = 'none'; sq.style.left = r.left + 'px'; sq.style.top = r.top + 'px';
+      sx = cx; sy = cy; ol = r.left; ot = r.top;
     };
-
-    const onMove = (e) => {
-      if (!isDragging) return;
+    const move = (e) => {
+      if (!dragging) return;
       e.preventDefault();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      sq.style.left = (origLeft + clientX - startX) + 'px';
-      sq.style.top = (origTop + clientY - startY) + 'px';
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      sq.style.left = (ol + cx - sx) + 'px'; sq.style.top = (ot + cy - sy) + 'px';
     };
-
-    const onUp = () => { isDragging = false; };
-
-    sq.addEventListener('mousedown', onDown);
-    window.addEventListener('mousemove', onMove);
-    window.addEventListener('mouseup', onUp);
-
-    sq.addEventListener('touchstart', onDown, { passive: false });
-    window.addEventListener('touchmove', onMove, { passive: false });
-    window.addEventListener('touchend', onUp);
+    const up = () => { dragging = false; };
+    sq.addEventListener('mousedown', down); window.addEventListener('mousemove', move); window.addEventListener('mouseup', up);
+    sq.addEventListener('touchstart', down, { passive: false }); window.addEventListener('touchmove', move, { passive: false }); window.addEventListener('touchend', up);
   })();
 
-  // --- 30-Minute Eye-Care Timer ---
   const EYE_LIMIT_SEC = 30 * 60;
-  let restRemainingSec = 180;
-  let restInterval = null;
-
+  let restSec = 180, restTimer = null;
   function updateEyeTimerUI() {
     const rem = Math.max(0, EYE_LIMIT_SEC - saveData.eyeSecondsElapsed);
-    const mins = String(Math.floor(rem / 60)).padStart(2, '0');
-    const secs = String(rem % 60).padStart(2, '0');
-    document.getElementById('eyeTimerText').textContent = `${mins}:${secs}`;
-    const box = document.getElementById('eyeTimerBox');
-    if (rem <= 300) {
-      box.classList.add('warning');
-    } else {
-      box.classList.remove('warning');
-    }
+    document.getElementById('eyeTimerText').textContent = `${String(Math.floor(rem / 60)).padStart(2, '0')}:${String(rem % 60).padStart(2, '0')}`;
+    document.getElementById('eyeTimerBox').classList.toggle('warning', rem <= 300);
   }
-
   setInterval(() => {
     if (document.getElementById('eyeRestModal').style.display === 'flex') return;
     saveData.eyeSecondsElapsed++;
     if (saveData.eyeSecondsElapsed % 10 === 0) persistSave();
     updateEyeTimerUI();
-
-    if (saveData.eyeSecondsElapsed >= EYE_LIMIT_SEC) {
-      triggerEyeRestModal();
-    }
+    if (saveData.eyeSecondsElapsed >= EYE_LIMIT_SEC) triggerEyeRestModal();
   }, 1000);
-
   function triggerEyeRestModal() {
-    restRemainingSec = 180;
+    restSec = 180;
     document.getElementById('eyeRestModal').style.display = 'flex';
-    clearInterval(restInterval);
-    restInterval = setInterval(() => {
-      restRemainingSec--;
-      const m = String(Math.floor(restRemainingSec / 60)).padStart(2, '0');
-      const s = String(restRemainingSec % 60).padStart(2, '0');
-      document.getElementById('restCountdownText').textContent = `休息倒數：${m}:${s}`;
-      if (restRemainingSec <= 0) {
-        finishEyeRest();
-      }
+    clearInterval(restTimer);
+    restTimer = setInterval(() => {
+      restSec--;
+      document.getElementById('restCountdownText').textContent = `休息倒數：${String(Math.floor(restSec / 60)).padStart(2, '0')}:${String(restSec % 60).padStart(2, '0')}`;
+      if (restSec <= 0) finishEyeRest();
     }, 1000);
   }
-
   function finishEyeRest() {
-    clearInterval(restInterval);
-    saveData.eyeSecondsElapsed = 0;
-    persistSave();
-    updateEyeTimerUI();
+    clearInterval(restTimer); saveData.eyeSecondsElapsed = 0; persistSave(); updateEyeTimerUI();
     document.getElementById('eyeRestModal').style.display = 'none';
   }
-
   function teacherUnlockEyeRest() {
-    const ans = prompt('請輸入解鎖密碼（提示：3 × 6 = ?）');
-    if (ans === '18') {
-      finishEyeRest();
-    } else if (ans !== null) {
-      alert('密碼不正確喔！請讓眼睛多休息一下～');
-    }
+    const ans = prompt('請輸入解鎖密碼（3 × 6 = ?）');
+    if (ans === '18') finishEyeRest();
+    else if (ans !== null) alert('密碼不正確喔！');
   }
 
-  // --- Init ---
   loadSave();
   updateEyeTimerUI();
   resetRace();
